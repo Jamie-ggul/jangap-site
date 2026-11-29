@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+const IMG = 'https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/';
+---
+<Base ogImage="/img/og-coffee-maker.jpg" title="커피메이커 추천: 드립 커피머신 고르는 법과 물·원두 비율" description="커피메이커(드립 커피머신)는 용량, 보온 방식, 필터만 보면 고르기 쉬워요. 몇 잔 내릴지 넣으면 물·원두 양과 맞는 용량, 1잔 원두값을 계산해드려요." path="/coffee-maker/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+  <PageHero slot="hero" eyebrow="도구 가이드" title="커피메이커 추천: 드립 커피머신 고르는 법" img="/img/band-machine.webp" imgM="/img/band-machine-m.webp" />
+
+  <p class="lead">커피메이커 추천을 찾는다면 먼저 한 번에 몇 잔 내리는지부터 정하세요. 드립 커피머신은 물통 용량, 보온 방식, 필터 세 가지만 보면 돼요. 아래에 잔수를 넣으면 물·원두 양과 맞는 용량, 1잔 원두값이 바로 나와요.</p>
+
+  <section aria-label="내릴 양 입력">
+    <p class="sentence">
+      한 번에 <span class="nw"><input class="fill" id="cups" type="number" min="1" max="15" step="1" value="4" inputmode="numeric" aria-label="한 번에 내릴 잔수">잔을</span>
+    </p>
+    <p class="sentence">한 잔
+      <span class="seg" role="group" aria-label="한 잔 양"><button type="button" data-v="150" aria-pressed="false"><span class="nw">150ml</span></button><button type="button" data-v="200" aria-pressed="true"><span class="nw">200ml</span></button><button type="button" data-v="300" aria-pressed="false"><span class="nw">300ml</span></button></span>
+      <span class="nw">씩,</span>
+    </p>
+    <p class="sentence">맛은
+      <span class="seg" role="group" aria-label="진하기"><button type="button" data-r="50" aria-pressed="false">연하게</button><button type="button" data-r="55" aria-pressed="true">기본</button><button type="button" data-r="60" aria-pressed="false">진하게</button></span>
+      <span class="nw">내릴래요.</span>
+    </p>
+    <details class="adv">
+      <summary>원두 가격 바꾸기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
+      <div class="grid g1">
+        <div><label for="kg">원두 1kg 가격 (원)</label><input id="kg" type="number" min="0" step="100" value="29990" inputmode="numeric"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">이만큼 넣으면 돼요</h2>
+    <dl class="mk-out">
+      <div><dt>물</dt><dd><b id="oW">-</b><span class="nw">ml</span></dd></div>
+      <div><dt>원두</dt><dd><b id="oB">-</b><span class="nw">g</span></dd></div>
+      <div><dt>1잔 원두값</dt><dd><b id="oC">-</b><span class="nw">원</span></dd></div>
+    </dl>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <div class="addon">
+      <h3 id="pickH">이 양에 맞는 커피메이커</h3>
+      <p class="addon-lead">잔수를 바꾸면 추천 용량도 바뀌어요.</p>
+      <div id="pickItems"></div>
+    </div>
+    <p class="note">물은 커피메이커 물통 눈금에 맞춰 붓고, 원두는 저울로 재면 가장 정확해요. 가루가 물을 조금 머금어서 실제로 나오는 커피는 붓는 물보다 조금 적어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">드립 커피머신 고르는 법: 이 4가지만 보세요</h2>
+    <ul class="tips">
+      <li><b>1. 용량은 "몇 인용"보다 리터로</b> "10인용", "15잔" 같은 표기는 한 잔을 몇 ml로 잡았는지에 따라 달라요. 예를 들어 필립스 HD7462는 1.2L 물통을 작은 잔 15잔, 큰 잔 10잔으로 적어요. 위 계산기의 물 양보다 물통이 조금 넉넉한 제품을 고르세요.</li>
+      <li><b>2. 보온 방식: 유리 주전자 vs 보온병</b> 유리 주전자는 아래 열판이 데워주는 방식이 많아요. 오래 두면 커피가 계속 데워져서 맛이 변하기 쉬워요. 보온병(서모) 주전자는 열판 없이 온도를 지켜서, 내려두고 천천히 마실 때 좋아요.</li>
+      <li><b>3. 자동 꺼짐·드립 스톱</b> 자동 꺼짐은 깜빡해도 전원이 꺼지게 해줘요. 드립 스톱은 다 내려지기 전에 주전자를 빼서 한 잔 먼저 따를 수 있게 해줘요. 상세 페이지에서 두 기능이 있는지 확인하세요.</li>
+      <li><b>4. 필터: 종이 vs 영구 필터</b> 종이 필터는 쓰고 버리면 끝이라 깔끔해요. 영구(메시) 필터는 필터값이 안 드는 대신 매번 씻어야 해요. 필터 크기 규격도 미리 확인해두면 편해요.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="std-h">
+    <h2 id="std-h">맛있게 내리는 드립커피메이커의 기준</h2>
+    <p class="sec-p">스페셜티커피협회(SCA)는 가정용 커피메이커를 시험해서 인증해요. 인증 시험에서 보는 숫자를 알면, 어떤 기능이 맛에 중요한지 보여요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>항목</th><th>기준</th><th>왜 중요해요?</th></tr></thead>
+        <tbody>
+          <tr><td>물 온도</td><td><span class="nw">92~96℃</span></td><td>너무 차가우면 덜 우러나서 밍밍해져요</td></tr>
+          <tr><td>추출 시간</td><td><span class="nw">4~8분</span></td><td>가득 채워 내릴 때 8분이 넘으면 탈락이에요</td></tr>
+          <tr><td>보온</td><td><span class="nw">80~85℃</span>로 30분</td><td>다시 끓이듯 데우지 않고 온도를 지켜야 해요</td></tr>
+          <tr><td>원두 양</td><td>물 <span class="nw">1L</span>에 <span class="nw">55g</span> 안팎</td><td>위 계산기 "기본"이 이 비율이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">모든 커피메이커가 인증을 받는 건 아니에요. 인증이 없어도 물 온도와 추출 시간이 비슷하면 충분히 맛있게 내려요. 계산기의 "연하게·진하게"는 기본 비율에서 취향에 맞게 조금 덜고 더한 값이에요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="vs-h">
+    <h2 id="vs-h">커피메이커 vs 핸드드립, 뭐가 맞을까요?</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>커피메이커</th><th>핸드드립</th></tr></thead>
+        <tbody>
+          <tr><td>내리는 법</td><td>물·원두 넣고 버튼</td><td>주전자로 직접 부어요</td></tr>
+          <tr><td>여러 잔</td><td>한 번에 여러 잔이 편해요</td><td>잔수가 많으면 손이 많이 가요</td></tr>
+          <tr><td>맛 조절</td><td>원두 양·분쇄도로 조절</td><td>붓는 속도·온도까지 조절</td></tr>
+          <tr><td>잘 맞는 사람</td><td>가족이 같이, 아침에 빠르게</td><td>하루 1~2잔, 내리는 시간을 즐김</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="addon">
+      <h3>핸드드립으로 시작한다면</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFapFDA5zU" target="_blank" rel="sponsored nofollow noopener"><img class="th" src={IMG + 'vendor_inventory/e77f/d6787c89ff8b1bdb2e000b81b48f4a22d0e21b4523fe963d97617d84121f.jpg'} alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">하리오 V60 입문용 핸드드립 세트<small>드리퍼·서버·필터 세트</small></span><span class="pr">20,500원</span></a>
+      <p class="note">가격은 2026년 11월 14일 쿠팡 판매가예요. 핸드드립까지 포함해 머신별 3년 총비용을 보려면 <a href="/home-coffee-machine/">가정용 커피머신 고르기</a>를 써보세요.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bean-h">
+    <h2 id="bean-h">커피메이커 원두와 분쇄도</h2>
+    <p class="sec-p">커피메이커에는 중간 굵기로 간 원두가 맞아요. 원두를 직접 갈면 향이 더 살아요. 굵기별 차이는 <a href="/coffee-grinder/">커피 그라인더 추천</a>에 정리했어요.</p>
+    <div class="addon">
+      <h3>같이 쓰면 좋은 것</h3>
+      <a class="add-item" href="https://link.coupang.com/a/iE0R9r9DnE" target="_blank" rel="sponsored nofollow noopener"><span class="nm">곰곰 콜롬비아 블렌드 원두 1kg<small>홀빈 · 계산기 기본 가격 기준</small></span><span class="pr">29,990원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFaqPBb93Y" target="_blank" rel="sponsored nofollow noopener"><img class="th" src={IMG + 'vendor_inventory/0c1d/c5b37a0f416776abeadbda35961d386c044e396b8abc1bc10915aabc628a.png'} alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">까사카페 분리형 전동 그라인더<small>전동 · 칼날식</small></span><span class="pr">27,170원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFkC8bEQ8W" target="_blank" rel="sponsored nofollow noopener"><img class="th" src={IMG + 'retail/images/599790900416891-bcbbbe14-a713-49cb-b06f-30ccc8697a6e.jpg'} alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">칼딘 타이머 프로 커피 드립 스케일<small>타이머 내장 · 1kg</small></span><span class="pr">14,420원</span></a>
+      <p class="note">가격은 2026년 11월 14일(그라인더는 11월 17일) 쿠팡 판매가예요. 원두를 맛별로 고르려면 <a href="/coffee-bean-ranking/">커피 원두 추천 랭킹</a>을 보세요.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>커피메이커와 드립 커피머신은 같은 건가요?</dt>
+      <dd>네, 거의 같은 말이에요. 뜨거운 물을 원두 가루 위로 떨어뜨려 내리는 기계를 커피메이커, 드립커피머신, 드립머신이라고 불러요. 에스프레소를 뽑는 머신과는 달라요.</dd></div>
+      <div><dt>커피메이커로 라떼도 만들 수 있나요?</dt>
+      <dd>드립 커피에 데운 우유를 섞어 마실 수는 있어요. 다만 에스프레소처럼 진하지 않아서 카페 라떼 맛과는 달라요. 라떼를 자주 마신다면 <a href="/auto-coffee-machine/">전자동 커피머신 비교</a>를 보세요.</dd></div>
+      <div><dt>커피메이커 원두는 몇 g 넣어요?</dt>
+      <dd>물 1L에 55g 안팎이 기본이에요. 200ml 잔 4잔이면 물 800ml에 원두 약 44g이에요. 위 계산기에 잔수를 넣으면 바로 나와요.</dd></div>
+      <div><dt>자동 핸드드립 머신은 뭐가 달라요?</dt>
+      <dd>사람이 손으로 붓듯 물줄기를 나눠 떨어뜨리도록 만든 드립 머신을 그렇게 불러요. 제품마다 방식이 달라서, 물 온도와 추출 시간을 상세 페이지에서 확인하고 고르세요.</dd></div>
+      <div><dt>커피메이커 청소는 어떻게 해요?</dt>
+      <dd>필터 바스켓과 주전자는 쓸 때마다 씻어주세요. 물때(석회)가 끼면 물이 늦게 떨어지고 맛이 변해요. 석회 제거 주기와 방법은 제품 설명서를 따르세요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/coffee-maker/" />
+
+  <div class="src">
+    기준 (2026년 11월 30일 확인)
+    <ul>
+      <li>물 온도 92~96℃, 추출 시간 4~8분(가득 채워 8분 초과 시 탈락), 보온 80~85℃ 30분·재가열 금지: <a href="https://us.moccamaster.com/blogs/blog/certified-by-the-sca-moccamaster-and-the-golden-cup-standard" rel="noopener" target="_blank">Moccamaster, SCA 인증 시험 기준 정리</a>. 인증 제도: <a href="https://sca.coffee/certified-home-brewer" rel="noopener" target="_blank">SCA Certified Home Brewer</a>.</li>
+      <li>물 1L에 원두 55g(약 1:18): <a href="https://www.seattlecoffeegear.com/blogs/learning-center/achieving-the-gold-cup-standard-your-guide-to-brewing-excellence" rel="noopener" target="_blank">Seattle Coffee Gear, Gold Cup Standard</a>. "연하게 50g·진하게 60g"은 잔값이 정한 취향 조절 값이에요.</li>
+      <li>용량 표기 예시(1.2L, 작은 잔 15잔·큰 잔 10잔, 30분 뒤 자동 꺼짐, 드립 스톱): <a href="https://www.philips.com/c-p/HD7462_20R1/daily-collection-coffee-maker" rel="noopener" target="_blank">Philips HD7462 제품 페이지</a>.</li>
+      <li>원두 기본 가격과 상품 가격: 쿠팡 판매가(2026년 11월 14일, 그라인더 11월 17일).</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Zarak Khan / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.grid.g1{grid-template-columns:1fr;max-width:320px}
+.mk-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.mk-out div{padding:14px 12px;background:var(--band);border-radius:10px}
+.mk-out dt{font-size:var(--s1);color:var(--body)}
+.mk-out dd{margin:4px 0 0;font-size:14px;color:var(--body)}
+.mk-out dd b{font-size:var(--s4);color:var(--espresso);letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-right:2px}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+.tips{list-style:none;padding:0;margin:0}
+.tips li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--body)}
+.tips li:first-child{border-top:1px solid var(--hair)}
+.tips li b{display:block;color:var(--ink);font-size:var(--s3);margin-bottom:2px}
+@media (max-width:480px){.mk-out{gap:6px}.mk-out div{padding:12px 10px}.mk-out dd b{font-size:20px}}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+// 커피메이커 상품: 링크 생성 전이라 "준비 중" (PR 본문 '링크 생성 필요' 참고)
+const P={
+ mini:['1~4잔용 소형 커피메이커','물통 0.6L 안팎 · 1~2인'],
+ std:['유리 주전자형 커피메이커','물통 1.2L 안팎 · 10잔 안팎'],
+ thermo:['보온병(서모) 주전자형 커피메이커','열판 없이 보온 · 천천히 마실 때'],
+ big:['대용량 커피메이커','물통 1.5L 이상 · 사무실·모임'],
+};
+let v=200,r=55;
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+function bind(attr,set){document.querySelectorAll('['+attr+']').forEach(x=>x.onclick=()=>{set(+x.getAttribute(attr));document.querySelectorAll('['+attr+']').forEach(y=>y.setAttribute('aria-pressed',String(y===x)));draw();});}
+bind('data-v',x=>v=x);bind('data-r',x=>r=x);
+['cups','kg'].forEach(id=>$(id).addEventListener('input',draw));
+function draw(){
+  let c=Math.max(1,Math.min(15,Math.round(+$('cups').value||1)));
+  const w=c*v, b=w/1000*r, kg=Math.max(0,+$('kg').value||0), per=b/c*kg/1000;
+  $('oW').textContent=won(w); $('oB').textContent=won(b); $('oC').textContent=won(per);
+  let tip,keys,h;
+  if(w<=600){keys=['mini','std'];h='물통 0.6L 안팎 소형이면 충분해요';
+    tip='<b>'+won(w)+'ml</b>면 1~4잔용 소형 커피메이커로 한 번에 내려요. 가끔 손님이 온다면 1.2L급을 골라도 좋아요.';}
+  else if(w<=1200){keys=['std','thermo'];h='1.2L 안팎 표준형이 맞아요';
+    tip='<b>'+won(w)+'ml</b>는 가장 흔한 1.2L 안팎 커피메이커로 한 번에 돼요. 내려두고 오래 마신다면 보온병 주전자형이 맛이 덜 변해요.';}
+  else{keys=['big','thermo'];h='1.5L 이상 대용량이 필요해요';
+    tip='<b>'+won(w)+'ml</b>는 일반 1.2L급 물통을 넘어요. 대용량을 고르거나, 두 번 나눠 내려도 돼요.';}
+  $('tip').innerHTML=tip; $('pickH').textContent='이 양에 맞는 커피메이커: '+h;
+  $('pickItems').innerHTML=keys.map(k=>`<div class="add-item soon"><span class="nm">${P[k][0]}<small>${P[k][1]}</small></span><span class="pr">준비 중</span></div>`).join('');
+}
+draw();
+</script>
