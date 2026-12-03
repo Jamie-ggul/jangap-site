@@ -4,18 +4,18 @@ import PageHero from '../components/PageHero.astro';
 import RelatedTools from '../components/RelatedTools.astro';
 const beans = [
   { k: 'nutty', n: '알커피 베트남 로부스타 G1', d: '로부스타 · 쓴맛과 바디감이 강한 편', g: 1000, p: 11900, u: 'https://link.coupang.com/a/iFkH1XOG6e' },
-  { k: 'nutty', n: '헤일로빈 베트남 로부스타 블루드래곤 G1', d: '로부스타 · 홀빈', g: 1000, p: 12540, u: 'https://link.coupang.com/a/iFkIlBt7S0' },
-  { k: 'nutty', n: '맥널티커피 베트남 G1 싱글오리진', d: '베트남 G1 · 싱글오리진', g: 1000, p: 13900, u: 'https://link.coupang.com/a/iFkIDHgRVY' },
-  { k: 'nutty', n: '워너빈 카카오딥 블렌딩', d: '블렌드 · 업소용 홀빈', g: 1000, p: 15720, u: 'https://link.coupang.com/a/iFkIVVP1CD' },
+  { k: 'nutty', n: '헤일로빈 베트남 로부스타 블루드래곤 G1', d: '로부스타 · 홀빈', g: 1000, p: 10840, u: 'https://link.coupang.com/a/iFkIlBt7S0' },
+  { k: 'nutty', n: '맥널티커피 베트남 G1 싱글오리진', d: '베트남 G1 · 싱글오리진', g: 1000, p: 12900, u: 'https://link.coupang.com/a/iFkIDHgRVY' },
+  { k: 'nutty', n: '워너빈 카카오딥 블렌딩', d: '블렌드 · 업소용 홀빈', g: 1000, p: 18500, u: 'https://link.coupang.com/a/iFkIVVP1CD' },
   { k: 'nutty', n: '딥스커피 브라질 몬테까르멜로', d: '브라질 싱글오리진', g: 1000, p: 27540, u: 'https://link.coupang.com/a/iFkKuuAZnE' },
   { k: 'nutty', n: '더써드로스터스 아몬드초콜릿', d: '블렌드 · 산미 없는 고소한 맛', g: 1000, p: 28500, u: 'https://link.coupang.com/a/iFkMnkeBH2' },
   { k: 'nutty', n: '수달리커피 너티초코 블렌드', d: '블렌드 · 고소한 너티초코', g: 1000, p: 29800, u: 'https://link.coupang.com/a/iFkKcHwCwC' },
   { k: 'nutty', n: '곰곰 콜롬비아 블렌드', d: '블렌드 · 쿠팡 자체 브랜드', g: 1000, p: 29990, u: 'https://link.coupang.com/a/iE0R9r9DnE' },
   { k: 'acid', n: '티타임 에티오피아 프리미엄 블렌드', d: '에티오피아 블렌드 · 산미', g: 1000, p: 21520, u: 'https://link.coupang.com/a/iFkPe1KXAa' },
-  { k: 'acid', n: '블랙빈스 에티오피아 예가체프 G4', d: '예가체프 · 산미', g: 1000, p: 27360, u: 'https://link.coupang.com/a/iFkK1zqP9M' },
+  { k: 'acid', n: '블랙빈스 에티오피아 예가체프 G4', d: '예가체프 · 산미', g: 1000, p: 27640, u: 'https://link.coupang.com/a/iFkK1zqP9M' },
   { k: 'acid', n: '헬리빈 에티오피아 예가체프 G2', d: '예가체프 · 산미', g: 1000, p: 29620, u: 'https://link.coupang.com/a/iFkOfvhArc' },
   { k: 'decaf', n: '더치앤빈 멕시코 디카페인', d: '디카페인 · 500g', g: 500, p: 16900, u: 'https://link.coupang.com/a/iFkEUyXOcS' },
-  { k: 'decaf', n: '일리 디카페인', d: '디카페인 · 250g', g: 250, p: 12440, u: 'https://link.coupang.com/a/iFkEBLJhRI' },
+  { k: 'decaf', n: '일리 디카페인', d: '디카페인 · 250g', g: 250, p: 12740, u: 'https://link.coupang.com/a/iFkEBLJhRI' },
   { k: 'decaf', n: '테라로사 슬리피캣 디카페인 블렌드', d: '디카페인 · 250g', g: 250, p: 27500, u: 'https://link.coupang.com/a/iFkFcFWFZ6' },
 ];
 const won = (n: number) => Math.round(n).toLocaleString('ko-KR') + '원';
@@ -47,7 +47,7 @@ const won = (n: number) => Math.round(n).toLocaleString('ko-KR') + '원';
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
       <span id="tip"></span>
     </div>
-    <p class="note">가격은 2026년 11월 14일 쿠팡 판매가예요. 1잔 단가 = 판매가 ÷ 용량(g) × 1잔 원두(g). 배송비와 할인 쿠폰은 넣지 않았어요.</p>
+    <p class="note">가격은 2026년 12월 3일 쿠팡 판매가예요. 1잔 단가 = 판매가 ÷ 용량(g) × 1잔 원두(g). 배송비와 할인 쿠폰은 넣지 않았어요.</p>
   </section>
 
   <section class="sec" aria-labelledby="how-h">
@@ -76,7 +76,7 @@ const won = (n: number) => Math.round(n).toLocaleString('ko-KR') + '원';
   <RelatedTools current="/coffee-bean-ranking/" />
 
   <div class="src">
-    기준 (2026년 11월 14일 확인)
+    기준 (2026년 12월 3일 확인)
     <ul>
       <li>상품과 가격: 쿠팡 검색 결과 랭킹 상위 상품의 판매가.</li>
       <li>맛 설명: 각 상품명·상품 설명에 적힌 표현과 원산지 기준이에요.</li>
