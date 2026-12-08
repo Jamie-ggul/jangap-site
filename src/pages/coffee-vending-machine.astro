@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-coffee-vending-machine.jpg" title="커피자판기 렌탈 비용: 무상임대·커피머신 렌탈 월 비용 비교" description="커피자판기 렌탈 월 비용을 인원수로 계산해보세요. 믹스 커피자판기, 원두 커피머신 렌탈, 무상임대의 월 비용과 1잔 값을 비교하고 업소용 커피머신·커피 케이터링과의 차이, 계약 전 확인할 점을 정리했어요." path="/coffee-vending-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 또 이 페이지 운영자는 서울 지역 사무실 원두 구독(머신 렌탈·관리 포함) 서비스를 준비 중입니다. 계산 결과는 공개된 시세 기준이며, 특정 업체에 유리하게 조정하지 않았습니다.">
+  <PageHero slot="hero" eyebrow="사무실 커피 가이드" title="커피자판기 렌탈 비용 한눈에 비교" img="/img/band-office.webp" imgM="/img/band-office-m.webp" />
+
+  <p class="lead">커피자판기를 들일지 고민 중이라면, 월 렌탈료만 보지 말고 재료값까지 합쳐서 봐야 해요. 인원과 잔수를 넣으면 믹스 커피자판기 렌탈, 원두 커피머신 렌탈, 무상임대의 한 달 비용과 1잔 값이 바로 나와요.</p>
+
+  <section aria-label="사용 정보 입력">
+    <p class="sentence">
+      <span class="nw"><input class="fill" id="people" type="number" min="1" value="10" inputmode="numeric" aria-label="인원(명)">명이</span>
+      <span class="nw">하루 <input class="fill" id="cups" type="number" min="0" step="0.5" value="1.5" inputmode="decimal" aria-label="1인 하루 잔수">잔씩,</span>
+      <span class="nw">한 달 <input class="fill" id="days" type="number" min="1" max="31" value="21" inputmode="numeric" aria-label="월 사용일">일</span> 마셔요.
+    </p>
+    <p class="sentence sm">무상임대 재료값은 시중보다
+      <span class="seg" role="group" aria-label="무상임대 재료 가격 차이"><button type="button" data-u="0.3" aria-pressed="true">30% 비싸게</button><button type="button" data-u="1" aria-pressed="false">2배</button><button type="button" data-u="2" aria-pressed="false">3배</button></span>
+    </p>
+    <p class="need">한 달에 <b id="sCups">-</b>잔이 필요해요.</p>
+
+    <details class="adv">
+      <summary>단가 직접 바꾸기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
+      <div class="grid g3">
+        <div><label for="vRent">커피자판기 렌탈 월 (원)</label><input id="vRent" type="number" min="0" step="5000" value="50000" inputmode="numeric"></div>
+        <div><label for="mix">믹스 1잔 재료비 (원)</label><input id="mix" type="number" min="0" step="10" value="147" inputmode="numeric"></div>
+        <div><label for="mRent">원두 커피머신 렌탈 월 (원)</label><input id="mRent" type="number" min="0" step="5000" value="70000" inputmode="numeric"></div>
+        <div><label for="gram">원두 1잔 (g)</label><input id="gram" type="number" min="5" max="30" value="15" inputmode="numeric"></div>
+        <div><label for="kg">원두 1kg 시중가 (원)</label><input id="kg" type="number" min="0" step="1000" value="25000" inputmode="numeric"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">한 달 예상 비용</h2>
+    <div id="opts"></div>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <p class="note">렌탈료는 부가세·전기세를 뺀 값이에요. 소형 커피자판기 전기세는 월 1만 5천~2만 5천 원 정도 더 든다고 해요. 믹스 1잔은 스틱 1개(12g) 기준이에요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="rent-h">
+    <h2 id="rent-h">커피자판기 렌탈, 보통 얼마예요?</h2>
+    <p class="sec-p">업체와 약정 기간에 따라 차이가 커요. 공개된 시세를 모아보면 이 정도예요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>항목</th><th>금액</th></tr></thead>
+        <tbody>
+          <tr><td>커피자판기 렌탈</td><td>월 5만~15만 원</td></tr>
+          <tr><td>원두 커피머신 렌탈</td><td>월 7만~20만 원</td></tr>
+          <tr><td>5년 약정 · 기기만</td><td>믹스기 월 1만 8천 원부터, 원두머신 월 2만 5,300원부터 (부가세 별도, 한 업체 예시)</td></tr>
+          <tr><td>보증금</td><td>10만~30만 원 (끝나면 돌려받음)</td></tr>
+          <tr><td>설치비</td><td>5만 원 안팎, 무료인 곳도 있음</td></tr>
+          <tr><td>커피자판기 구매</td><td>150만~500만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">"월 3만 원" 같은 아주 싼 광고는 재료를 꼭 사야 하는 무상임대형일 수 있어요. 약정이 길수록 월 요금은 내려가지만, 그만큼 오래 묶여요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="free-h">
+    <h2 id="free-h">커피자판기 무상임대, 정말 공짜일까요?</h2>
+    <p class="sec-p">무상임대는 기계값을 받지 않는 대신, 업체 재료(믹스·원두·캡슐)를 정해진 양만큼 사는 조건이 붙어요. 그 재료가 시중보다 30%에서 많게는 200%까지 비쌀 수 있어요. 결국 기계값을 재료값에 나눠 내는 셈이에요.</p>
+    <p class="sec-p">공식 가격을 공개한 곳으로 예를 들어볼게요. 네스프레소 프로(기업용)는 같은 제니우스 머신을 이렇게 팔아요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>렌탈</th><th>무상임대</th></tr></thead>
+        <tbody>
+          <tr><td>머신값</td><td>월 25,400원</td><td>0원</td></tr>
+          <tr><td>캡슐 1개</td><td>671원부터</td><td>814원부터</td></tr>
+          <tr><td>의무 계약</td><td>3년</td><td>1년</td></tr>
+          <tr><td>필수 구매 캡슐</td><td>100개</td><td>200개</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-p">캡슐 1개에 143원 차이예요. 25,400 ÷ 143 ≈ 178이니까, <b>한 달에 178잔보다 많이 마시면 렌탈이, 적게 마시면 무상임대가 싸요.</b> 대신 렌탈은 3년, 무상임대는 1년 약정이에요. 다른 업체도 같은 방식으로 따져보면 돼요. 위 계산기에서 무상임대 재료값을 바꿔가며 비교해보세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="biz-h">
+    <h2 id="biz-h">업소용 커피머신 vs 커피자판기, 뭐가 달라요?</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>커피자판기</th><th>업소용 커피머신</th></tr></thead>
+        <tbody>
+          <tr><td>결제</td><td>동전·카드 결제를 붙일 수 있어요 (옵션, 비용 추가)</td><td>결제 없이 버튼만 눌러요</td></tr>
+          <tr><td>커피</td><td>믹스 위주, 원두 모델도 있어요</td><td>원두나 캡슐</td></tr>
+          <tr><td>잘 맞는 곳</td><td>공장·대기실·손님이 돈 내고 마시는 곳</td><td>사무실·카페·직원이 공짜로 마시는 곳</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">직원용이고 원두 커피를 원한다면 업소용 커피머신 렌탈이 보통 더 맞아요. 사무실 인원별로 캡슐·원두·카페 비용까지 비교하려면 <a href="/office-coffee-cost/">사무실 커피 비용 계산기</a>를 써보세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="cat-h">
+    <h2 id="cat-h">커피 케이터링은 언제 쓰나요?</h2>
+    <p class="sec-p">커피 케이터링은 바리스타가 장비를 들고 와서 행사 시간 동안 커피를 만들어주는 서비스예요. 워크숍, 세미나, 창립 기념일처럼 하루 행사에 잘 맞아요. 인원, 메뉴, 시간, 지역에 따라 견적이 달라서 정해진 가격표가 거의 없어요. 매일 마시는 용도라면 자판기나 커피머신 렌탈이 훨씬 싸요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="chk-h">
+    <h2 id="chk-h">커피자판기 렌탈 계약 전 확인할 4가지</h2>
+    <ol class="check">
+      <li><b>재료 의무 구매.</b> 한 달에 몇 개를, 얼마에 사야 하는지 숫자로 받아두세요. 시중가와 비교하면 무상임대가 정말 싼지 바로 보여요.</li>
+      <li><b>약정 기간과 위약금.</b> 보통 2~3년 약정이에요. 중간에 해지하면 남은 렌탈료의 절반 같은 큰 위약금이 붙기도 해요.</li>
+      <li><b>보증금·설치비·전기세.</b> 월 렌탈료 말고 따로 나가는 돈이에요. 보증금은 돌려받는 조건까지 확인하세요.</li>
+      <li><b>부가세 포함인지.</b> 기업용 가격은 부가세 별도로 적는 곳이 많아요. 같은 기준으로 놓고 비교하세요.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="buy-h">
+    <h2 id="buy-h">인원이 적다면 사는 것도 방법이에요</h2>
+    <p class="sec-p">5명 안팎이면 가정용 전자동 머신을 사는 쪽이 렌탈보다 싸게 먹힐 수 있어요. 월 7만 원 렌탈이면 1년에 84만 원이니까, 30만 원대 머신값은 5개월쯤 렌탈료와 비슷해요. 대신 청소와 고장 수리는 직접 챙겨야 해요.</p>
+    <div class="addon">
+      <h3>30만 원대 전자동 머신</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFai58ZSjA" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/544295556561283-54a33cd2-88b2-404c-8808-abad7d6a3744.png" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">필립스 2200 전자동 EP2224<small>스팀 노즐 · 에스프레소·룽고 · 물통 1.8L</small></span><span class="pr">314,910원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFakmkDpHo" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/608581256452821-9f5f7fb7-7caa-4829-b8d7-e95980354b8f.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">제니퍼룸 전자동 JR-EM0212<small>세부 사양은 상품 페이지에서 확인</small></span><span class="pr">315,770원</span></a>
+      <div class="add-item soon"><span class="nm">대용량 커피믹스<small>믹스 커피를 직접 채워 쓰는 경우</small></span><span class="pr">준비 중</span></div>
+      <p class="note">가격은 쿠팡 판매가예요(2026년 12월 3일). 수시로 바뀌고 품절일 수 있어요. 전자동 머신끼리 비교는 <a href="/auto-coffee-machine/">전자동 커피머신 비교</a>에 정리했어요.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="lead-h">
+    <h2 id="lead-h">원두 커피로 바꾸고 싶다면</h2>
+    <p>서울 지역 사무실이라면 원두·머신 렌탈·관리를 묶은 원두 구독 견적을 받아볼 수 있어요. 인원별 비용을 먼저 확인하고 연락처를 남겨주세요.</p>
+    <a class="btn" href="/office-coffee-cost/#lead-h">사무실 커피 비용 보고 견적 받기</a>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>커피자판기 렌탈은 한 달에 얼마예요?</dt>
+      <dd>공개된 시세로는 월 5만~15만 원이에요. 5년처럼 길게 약정하면 기기만 월 1~2만 원대인 곳도 있어요. 여기에 믹스·원두 같은 재료값과 전기세가 따로 들어요.</dd></div>
+      <div><dt>커피자판기 무상임대 조건은 뭐예요?</dt>
+      <dd>기계값 대신 업체 재료를 정해진 양만큼 사는 조건이에요. 재료 단가가 시중보다 비싸고 약정이 붙는 경우가 많아서, 한 달 사용량이 많을수록 렌탈보다 비싸질 수 있어요.</dd></div>
+      <div><dt>업소용 커피머신과 커피자판기 중 뭐가 나아요?</dt>
+      <dd>손님이나 직원이 돈을 내고 마시면 결제 장치를 붙일 수 있는 커피자판기가, 직원이 무료로 원두 커피를 마시면 업소용 커피머신이 보통 더 맞아요.</dd></div>
+      <div><dt>커피 케이터링과 커피자판기 렌탈은 어떻게 달라요?</dt>
+      <dd>커피 케이터링은 행사 하루 동안 바리스타가 와서 만들어주는 서비스예요. 커피자판기 렌탈은 기계를 두고 매일 마시는 방식이라, 매일 쓰는 비용은 렌탈이 훨씬 적어요.</dd></div>
+      <div><dt>커피자판기 전기세는 얼마나 나와요?</dt>
+      <dd>소형 커피자판기는 월 1만 5천~2만 5천 원, 대형 캔·멀티자판기는 월 3만~5만 원 정도라고 해요. 기종과 사용 시간에 따라 달라요.</dd></div>
+      <div><dt>믹스 커피 1잔 재료비는 얼마예요?</dt>
+      <dd>스틱 1개(12g)로 보면, 맥심 모카골드 마일드 420개 61,900원 기준 1개 약 147원이에요. 자판기용 대용량 믹스는 1잔 사용량이 기계 설정마다 달라서, 계산기에서 직접 바꿔 넣을 수 있게 했어요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/coffee-vending-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 7일 확인, 업체·지역·계약 조건마다 다릅니다)
+    <ul>
+      <li>커피자판기 렌탈 월 5만~15만 원, 원두커피머신 월 7만~20만 원, 보증금 10만~30만 원, 설치비 5만 원 안팎, 구매 150만~500만 원, 무상임대 재료값 시중보다 30~200% 비쌀 수 있음, 약정 2~3년, 위약금 예시(남은 렌탈료의 50%), 전기세(소형 월 1.5만~2.5만 원, 대형 3만~5만 원): <a href="https://blog.hansungshowcase.kr/japangiitdae-wol-3manwon-2026nyeon-gyeyak-jeon-moreumyeon-100-sonhaeboknida" rel="noopener" target="_blank">한성쇼케이스 블로그 (2026년 6월 수정)</a>.</li>
+      <li>5년 약정 기기만 렌탈: 믹스기 월 18,000원, 원두머신 DSK-DM200 월 25,300원부터, 부가세 별도, 약정이 길수록 금액 인하: <a href="https://venustacoffee.co.kr/guide/rental-cost/" rel="noopener" target="_blank">베누스타커피 렌탈 비용 안내</a>.</li>
+      <li>네스프레소 프로 제니우스: 렌탈 월 25,400원·캡슐 671원부터·필수 구매 100개·3년, 무상임대 캡슐 814원부터·필수 구매 200개·1년, 부가세 별도: <a href="https://www.nespresso.com/pro/kr/ko/coffee-machine-rental" rel="noopener" target="_blank">네스프레소 기업용 커피머신 렌탈</a>. 손익 분기 178잔 = 25,400 ÷ (814 − 671).</li>
+      <li>자판기 카드리더기·지폐방출기 옵션 시 비용 증가: <a href="https://soomgo.com/prices/%EC%9E%90%ED%8C%90%EA%B8%B0-%EB%A0%8C%ED%83%88%EA%B5%AC%EB%A7%A4" rel="noopener" target="_blank">숨고 자판기 렌탈·구매 가격</a>.</li>
+      <li>믹스 1잔 147원 = 맥심 모카골드 마일드 12g × 420개 61,900원 ÷ 420: <a href="https://www.costco.co.kr/p/512933" rel="noopener" target="_blank">코스트코 상품 페이지</a>(2026년 12월 4일 기준). 원두 1잔 15g·1kg 2만 5천 원은 <a href="/office-coffee-cost/">사무실 커피 비용 계산기</a>와 같은 기준.</li>
+      <li>상품 가격: 쿠팡 판매가(2026년 12월 3일).</li>
+    </ul>
+  </div>
+  <p slot="credit">상단 사진: Andrijana Bozic / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence.sm{font-size:var(--s3);margin:16px 0 4px}
+.sentence.sm .seg{margin:4px 0 4px 8px;vertical-align:middle}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto;margin:0 0 16px}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+.band .btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+let up=0.3;
+const segs=document.querySelectorAll('[data-u]');
+segs.forEach(b=>b.onclick=()=>{up=+b.dataset.u;segs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc();});
+function calc(){
+  const cups=Math.max(1,Math.round(num('people')))*num('cups')*num('days');
+  const bean=num('gram')*num('kg')/1000;
+  const list=[
+    {name:'믹스 커피자판기 렌탈',note:'렌탈료 + 믹스',v:num('vRent')+cups*num('mix')},
+    {name:'원두 커피머신 렌탈',note:'렌탈료 + 시중 원두',v:num('mRent')+cups*bean},
+    {name:'원두 머신 무상임대',note:'머신 0원 + 업체 원두',v:cups*bean*(1+up)}
+  ];
+  $('sCups').textContent=Math.round(cups).toLocaleString('ko-KR');
+  const max=Math.max(...list.map(o=>o.v),1), min=Math.min(...list.map(o=>o.v));
+  let picked=false;
+  $('opts').innerHTML=list.map(o=>{
+    const pick=!picked&&cups>0&&o.v===min; if(pick)picked=true;
+    return `<div class="opt${pick?' pick':''}">
+      <div class="name">${o.name}${pick?'<span class="badge">최저</span>':''}<small>${o.note}</small></div>
+      <div class="won">${won(o.v)}<span class="per">1잔 ${cups>0?won(o.v/cups):'-'}</span></div>
+      <div class="bar"><i style="width:${(o.v/max*100).toFixed(1)}%"></i></div>
+    </div>`}).join('');
+  const gap=bean*up, be=gap>0?num('mRent')/gap:Infinity;
+  let t;
+  if(cups<=0) t='인원과 잔수를 입력해주세요.';
+  else if(!isFinite(be)) t='원두 가격을 입력하면 렌탈과 무상임대를 비교해드려요.';
+  else t = (cups>be
+    ? `한 달 <b>${Math.round(cups).toLocaleString('ko-KR')}잔</b>이면 무상임대보다 <b>원두 커피머신 렌탈이 월 ${won(list[2].v-list[1].v)} 싸요.</b>`
+    : `한 달 <b>${Math.round(cups).toLocaleString('ko-KR')}잔</b>이면 렌탈보다 <b>무상임대가 월 ${won(list[1].v-list[2].v)} 싸요.</b>`)
+    + `<br>갈림길은 한 달 약 ${Math.round(be).toLocaleString('ko-KR')}잔이에요.`;
+  $('tip').innerHTML=t;
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+calc();
+</script>
