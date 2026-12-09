@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-nespresso-machine.jpg" title="네스프레소 커피머신 비교: 오리지널 vs 버츄오, 모델별 가격과 고르는 법" description="네스프레소 커피머신은 오리지널과 버츄오 중 라인부터 정해요. 컵 크기·캡슐값·우유 여부로 맞는 네스프레소 머신을 고르고, 머신값과 캡슐값을 합친 3년 비용을 비교해요." path="/nespresso-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 결과는 판매 상품과 관계없이 같은 기준으로 나옵니다.">
+  <PageHero slot="hero" eyebrow="머신 가이드" title="네스프레소 커피머신 비교: 오리지널 vs 버츄오" img="/img/band-capsule.webp" imgM="/img/band-capsule-m.webp" />
+
+  <p class="lead">네스프레소 커피머신을 고를 땐 모델보다 라인을 먼저 정해요. 오리지널과 버츄오는 캡슐이 서로 안 맞거든요. 잔수와 컵 크기(에스프레소·머그·아이스 같은 큰 컵)만 고르면, 맞는 라인과 모델, 머신값과 캡슐값을 합친 3년 비용을 바로 보여드려요.</p>
+
+  <section aria-label="취향 선택">
+    <p class="sentence">하루 <span class="nw"><input class="fill" id="cups" type="number" min="0.5" step="0.5" value="2" inputmode="decimal" aria-label="하루 잔수">잔</span> 마셔요.</p>
+    <p class="sentence sm">컵은
+      <span class="seg" role="group" aria-label="컵 크기"><button type="button" data-s="esp" aria-pressed="true">에스프레소</button><button type="button" data-s="mug" aria-pressed="false">머그</button><button type="button" data-s="xl" aria-pressed="false">큰 컵</button></span>
+    </p>
+    <p class="sentence sm">우유는
+      <span class="seg" role="group" aria-label="우유"><button type="button" data-m="0" aria-pressed="true">거의 안 넣어요</button><button type="button" data-m="1" aria-pressed="false">라떼 자주</button></span>
+    </p>
+    <p class="sentence sm">캡슐값은
+      <span class="seg" role="group" aria-label="캡슐값"><button type="button" data-p="1" aria-pressed="true">아끼고 싶어요</button><button type="button" data-p="0" aria-pressed="false">상관없어요</button></span>
+    </p>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">맞는 네스프레소 머신</h2>
+    <div class="pick-box">
+      <span class="ln" id="oLine">-</span>
+      <b id="oModel">-</b>
+      <span id="oWhy"></span>
+    </div>
+    <h3 class="sub-h"><span class="nw">3년 비용</span> <span class="nw">(머신 + 캡슐)</span></h3>
+    <div id="opts"></div>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <p class="note">머신값은 네스프레소 공식몰 정가예요. 할인 행사가 자주 있어서 실제로는 더 싸게 살 수 있어요. 캡슐값은 <a href="/nespresso-capsule/">네스프레소 캡슐 고르기</a>와 같은 기준이에요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="vs-h">
+    <h2 id="vs-h">네스프레소 머신 오리지널 vs 버츄오 차이</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>오리지널</th><th>버츄오</th></tr></thead>
+        <tbody>
+          <tr><td>추출 방식</td><td>19바 고압 추출</td><td>캡슐을 돌려 뽑는 회전 추출(센트리퓨전)</td></tr>
+          <tr><td>컵 크기</td><td>에스프레소 40ml·룽고 110ml 위주</td><td>리스트레토 25ml부터 큰 컵 355ml까지</td></tr>
+          <tr><td>캡슐 인식</td><td>버튼으로 컵 크기를 골라요</td><td>캡슐 바코드를 읽어 물 양·온도를 맞춰요</td></tr>
+          <tr><td>호환 캡슐</td><td>많아요</td><td>적어서 대부분 정품</td></tr>
+          <tr><td>1잔 캡슐값</td><td>정품 약 770원, 호환 280원부터</td><td>약 980~1,530원</td></tr>
+          <tr><td>잘 맞는 사람</td><td>에스프레소·라떼, 캡슐값을 아끼려는 사람</td><td>머그·아이스 한 잔을 버튼 하나로</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">캡슐은 같은 라인끼리만 맞아요. 오리지널 캡슐은 버츄오 머신에 안 들어가고, 반대도 마찬가지예요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="model-h">
+    <h2 id="model-h">네스프레소 커피머신 모델별 가격</h2>
+    <p class="sec-p">네스프레소 코리아 공식몰에 올라 있는 모델이에요. 가격은 정가 기준이에요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>모델</th><th>정가</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>버츄오 팝<small class="lnm">버츄오</small></td><td class="n">199,000원</td><td>가장 싼 입문 모델 · 물통 560ml · 컵 6가지(25~355ml)</td></tr>
+          <tr><td>에센자 미니<small class="lnm">오리지널</small></td><td class="n">219,000원</td><td>작은 크기 · 물통 600ml · 에스프레소·룽고 2가지</td></tr>
+          <tr><td>버츄오 팝+<small class="lnm">버츄오</small></td><td class="n">219,000원</td><td>얼음 가득한 컵도 들어가는 높이</td></tr>
+          <tr><td>버츄오 팝+ 디럭스<small class="lnm">버츄오</small></td><td class="n">239,000원</td><td>메탈 마감</td></tr>
+          <tr><td>시티즈<small class="lnm">오리지널</small></td><td class="n">299,000원</td><td>클래식 디자인</td></tr>
+          <tr><td>버츄오 업<small class="lnm">버츄오</small></td><td class="n">329,000원</td><td>팝보다 한 단계 위 가격대</td></tr>
+          <tr><td>시티즈 플래티넘<small class="lnm">오리지널</small></td><td class="n">349,000원</td><td>에스프레소부터 아메리카노까지 컵 4가지</td></tr>
+          <tr><td>버츄오 라티시마<small class="lnm">버츄오</small></td><td class="n">599,000원</td><td>우유 통이 달린 라떼 머신</td></tr>
+          <tr><td>크리아티스타 플러스<small class="lnm">오리지널</small></td><td class="n">830,000원</td><td>홈바리스타용, 다양한 우유 메뉴</td></tr>
+          <tr><td>버츄오 크리아티스타<small class="lnm">버츄오</small></td><td class="n">1,300,000원</td><td>자동 스팀 완드</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">라떼를 가끔 마신다면 비싼 우유 일체형 대신 기본 머신에 우유 거품기를 따로 붙이는 방법도 있어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="shop-h">
+    <h2 id="shop-h">캡슐커피머신 추천: 쿠팡에서 보기</h2>
+    <p class="sec-p">위 결과에서 추천된 라인이 맨 위로 올라와요.</p>
+    <div id="shop">
+      <div class="sgrp" data-l="O">
+        <h3>오리지널</h3>
+        <a class="add-item has-img" href="https://link.coupang.com/a/iFaf0SirZI" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/983737328519235-9f9a87f8-7c56-4349-93c3-1aff5b73187d.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">네스프레소 에센자 미니 C30<small>오리지널 · 작은 크기 · 에스프레소·룽고</small></span><span class="pr">134,980원</span></a>
+        <a class="add-item" href="https://link.coupang.com/a/iFbHRJodhI" target="_blank" rel="sponsored nofollow noopener"><span class="nm">네스프레소 볼루토 캡슐 10개<small>오리지널 정품 · 가볍고 달콤한 맛</small></span><span class="pr">7,690원</span></a>
+        <a class="add-item" href="https://link.coupang.com/a/iFbUi2YJgW" target="_blank" rel="sponsored nofollow noopener"><span class="nm">네스프레소 호환 캡슐 80개입<small>오리지널 호환 · 1잔 값이 가장 싼 대용량</small></span><span class="pr">22,250원</span></a>
+      </div>
+      <div class="sgrp" data-l="V">
+        <h3>버츄오</h3>
+        <div class="add-item soon"><span class="nm">네스프레소 버츄오 팝<small>버츄오 입문 · 컵 6가지</small></span><span class="pr">준비 중</span></div>
+        <a class="add-item" href="https://link.coupang.com/a/iFbF8BT3HE" target="_blank" rel="sponsored nofollow noopener"><span class="nm">버츄오 알티시오 캡슐 10개<small>버츄오 정품 · 묵직하고 진한 에스프레소</small></span><span class="pr">7,770원</span></a>
+        <a class="add-item" href="https://link.coupang.com/a/iFbEP4ficS" target="_blank" rel="sponsored nofollow noopener"><span class="nm">버츄오 볼테소 캡슐 10개<small>버츄오 정품 · 가볍고 달콤한 에스프레소</small></span><span class="pr">11,790원</span></a>
+      </div>
+    </div>
+    <div class="addon" id="addMilk" hidden>
+      <h3>라떼를 마신다면, 우유 거품기</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFkAg5ghhs" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86483452266729-b7c4e9be-3408-4cfa-a2b9-ea60cb909cbd.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">네스프레소 에어로치노 4<small>자동 · 데우기와 거품을 버튼 하나로</small></span><span class="pr">109,000원</span></a>
+    </div>
+    <p class="note">쿠팡 가격은 2026년 12월 3일 판매가예요. 수시로 바뀌고 품절일 수 있어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>네스프레소 머신, 오리지널과 버츄오 중 뭐가 나아요?</dt>
+      <dd>마시는 컵 크기로 정하면 쉬워요. 에스프레소나 라떼 위주라면 오리지널이 캡슐값이 싸고 호환 캡슐도 많아요. 머그나 아이스처럼 큰 컵을 버튼 하나로 내리고 싶다면 버츄오가 편해요.</dd></div>
+      <div><dt>캡슐커피머신 추천, 네스프레소 말고도 있나요?</dt>
+      <dd>돌체구스토, 일리 같은 캡슐커피머신도 있어요. 다만 캡슐 규격이 서로 달라 머신에 맞는 캡슐만 써야 해요. 캡슐과 원두 머신의 3년 비용은 <a href="/home-coffee-machine/">가정용 커피머신 고르기</a>에서 비교할 수 있어요.</dd></div>
+      <div><dt>오리지널 머신으로 아메리카노를 마실 수 있나요?</dt>
+      <dd>네. 에스프레소나 룽고를 내린 뒤 뜨거운 물을 더하면 돼요. 시티즈 플래티넘처럼 아메리카노까지 컵 크기를 고를 수 있는 모델도 있어요.</dd></div>
+      <div><dt>버츄오 머신에 호환 캡슐을 쓸 수 있나요?</dt>
+      <dd>버츄오는 캡슐 바코드를 읽어 추출해요. 그래서 호환 캡슐 선택지가 적고 대부분 정품을 써요. 캡슐값을 아끼려면 오리지널 라인이 유리해요. 캡슐별 1잔 값은 <a href="/nespresso-capsule/">네스프레소 캡슐 고르기</a>에서 비교해보세요.</dd></div>
+      <div><dt>네스프레소 커피머신은 정가에 사야 하나요?</dt>
+      <dd>공식몰과 쇼핑몰 모두 할인 행사가 자주 있어요. 같은 모델이라도 색상이나 묶음 구성에 따라 값이 달라서, 사기 전에 모델명을 맞춰 비교하는 게 좋아요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/nespresso-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 10일 확인)
+    <ul>
+      <li>모델·정가, 오리지널 19바 고압 추출, 버츄오 센트리퓨전 회전 추출·바코드 인식, 시티즈 플래티넘 컵 4가지: <a href="https://www.nespresso.com/kr/ko/coffee-machine-overview" rel="noopener" target="_blank">네스프레소 코리아 커피머신 소개</a>, <a href="https://www.nespresso.com/kr/ko/discover-original-coffee-machines" rel="noopener" target="_blank">오리지널 머신 소개</a>.</li>
+      <li>에센자 미니 물통 600ml·에스프레소 40ml·룽고 110ml: <a href="https://www.nespresso.com/kr/en/order/machines/original/essenza-mini-d30-b-ref" rel="noopener" target="_blank">네스프레소 코리아 에센자 미니</a>. 버츄오 팝 물통 560ml·컵 6가지(25·40·80·150·230·355ml): <a href="https://www.nespresso.com/kr/en/order/machines/vertuo/vertuo-pop-aquamint" rel="noopener" target="_blank">네스프레소 코리아 버츄오 팝</a>.</li>
+      <li>버츄오 라티시마 우유 통, 버츄오 크리아티스타 자동 스팀 완드: <a href="https://www.nespresso.com/au/en/vertuo-coffee-machines-ranges" rel="noopener" target="_blank">Nespresso Vertuo 머신 라인업</a>.</li>
+      <li>캡슐 1개 가격(오리지널 정품 770원·대용량 호환 280원·버츄오 에스프레소 980원·버츄오 머그 1,530원)과 쿠팡 판매가: 2026년 12월 3일 쿠팡 판매가, <a href="/nespresso-capsule/">네스프레소 캡슐 고르기</a>와 같은 기준. 3년 = 365일 × 3, 1잔 = 캡슐 1개로 계산했어요.</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Andrijana Bozic / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.sentence.sm{font-size:var(--s3);margin:16px 0 4px}
+.sentence.sm .seg{margin-left:8px;vertical-align:middle}
+.pick-box{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--crema);border:1px solid var(--espresso);border-radius:10px}
+.pick-box .ln{font-size:var(--s1);font-weight:700;color:var(--espresso)}
+.pick-box b{font-size:var(--s4);letter-spacing:-.5px}
+.pick-box span:last-child{color:var(--body)}
+.sub-h{margin:24px 0 0;font-size:var(--s3)}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.tt td .lnm{display:block;font-weight:400;font-size:var(--s1);color:var(--muted)}
+.tt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sgrp h3{margin:20px 0 4px;font-size:var(--s3)}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 머신 정가(공식몰)와 캡슐 1개 값
+const M={
+ essenza:['에센자 미니',219000,'오리지널에서 가장 작고 값이 싼 기본 모델이에요.'],
+ citizP:['시티즈 플래티넘',349000,'오리지널인데 아메리카노까지 컵 크기를 4가지로 골라요.'],
+ essenzaMilk:['에센자 미니 + 에어로치노 4',219000+109000,'기본 머신에 우유 거품기를 따로 붙이면 라떼 머신보다 싸요.'],
+ pop:['버츄오 팝',199000,'버츄오 입문 모델이에요. 355ml 큰 컵까지 내려요.'],
+ lattissima:['버츄오 라티시마',599000,'우유 통이 달려 라떼까지 버튼으로 내려요.'],
+};
+const CAP={og:770,oc:280,ve:980,vm:1530};
+let s='esp', milk=0, save=1;
+function seg(attr,set){const bs=document.querySelectorAll('['+attr+']');bs.forEach(x=>x.onclick=()=>{set(x.getAttribute(attr));bs.forEach(y=>y.setAttribute('aria-pressed',String(y===x)));draw();});}
+seg('data-s',x=>s=x);seg('data-m',x=>milk=+x);seg('data-p',x=>save=+x);
+$('cups').addEventListener('input',draw);
+function draw(){
+  const cups=Math.max(0,parseFloat($('cups').value)||0), n=cups*365*3;
+  const big=s!=='esp';
+  const line=(big&&!save)?'V':'O';
+  const oM=milk?M.essenzaMilk:(s==='mug'?M.citizP:M.essenza);
+  const vM=milk?M.lattissima:M.pop;
+  const pick=line==='O'?oM:vM;
+  $('oLine').textContent=line==='O'?'오리지널 라인':'버츄오 라인';
+  $('oModel').textContent=pick[0]+' · '+won(pick[1]);
+  $('oWhy').textContent=pick[2];
+  const vCap=big?CAP.vm:CAP.ve;
+  const opts=[
+    {name:'오리지널 정품',sub:oM[0]+' · 캡슐 1개 '+won(CAP.og),m:oM[1],c:CAP.og,l:'O'},
+    {name:'오리지널 호환',sub:oM[0]+' · 캡슐 1개 '+won(CAP.oc),m:oM[1],c:CAP.oc,l:'O'},
+    {name:'버츄오 정품',sub:vM[0]+' · '+(big?'머그':'에스프레소')+' 캡슐 1개 '+won(vCap),m:vM[1],c:vCap,l:'V'},
+  ];
+  opts.forEach(o=>o.t=o.m+o.c*n);
+  const min=opts.reduce((a,b)=>a.t<=b.t?a:b), max=Math.max(...opts.map(o=>o.t),1);
+  $('opts').innerHTML=opts.map(o=>`
+    <div class="opt${o===min?' pick':''}">
+      <div class="name">${o.name}${o===min?'<span class="badge">최저</span>':''}<small>${o.sub}</small></div>
+      <div class="won">${won(o.t)}<span class="per">머신 ${won(o.m)} 포함</span></div>
+      <div class="bar"><i style="width:${(o.t/max*100).toFixed(1)}%"></i></div>
+    </div>`).join('');
+  let t;
+  if(cups<=0) t='하루 잔수를 입력해주세요.';
+  else{
+    const gap=opts[2].t-opts[1].t;
+    t=gap>0?`3년이면 버츄오가 오리지널 호환 캡슐보다 <b>${won(gap)} 더 들어요.</b> 대부분 캡슐값 차이예요.`:`이 조건에선 버츄오가 3년 기준 ${won(-gap)} 덜 들어요.`;
+    if(line==='O'&&big) t+='<br>큰 컵은 룽고 캡슐에 뜨거운 물이나 얼음을 더하면 오리지널로도 충분해요.';
+    if(line==='V') t+='<br>버츄오는 큰 컵 캡슐 하나로 한 잔이 끝나서 가장 편해요.';
+  }
+  $('tip').innerHTML=t;
+  $('addMilk').hidden=!milk;
+  const box=$('shop'), gs=[...box.querySelectorAll('.sgrp')];
+  gs.sort((a,b)=>(b.dataset.l===line)-(a.dataset.l===line)).forEach(g=>box.appendChild(g));
+}
+draw();
+</script>
