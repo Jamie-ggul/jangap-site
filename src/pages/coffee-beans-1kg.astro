@@ -120,6 +120,7 @@ import RelatedTools from '../components/RelatedTools.astro';
 .shop .go{font-size:var(--s1);font-weight:700;color:var(--espresso);white-space:nowrap}
 .buy-note{font-size:var(--s1);color:var(--body);margin:10px 0 0}
 @media (max-width:520px){.shop .item{grid-template-columns:52px 1fr}.shop .go{grid-column:2}}
+.tip-buy{display:block;margin-top:8px;font-weight:700;color:var(--espresso)}
 </style>
 <script is:inline>
 const $=id=>document.getElementById(id);
@@ -159,6 +160,11 @@ function calc(){
   else{
     const save=(pick.perCup-k.perCup)*cups*30;
     t=`${weeks}주 안에 다 마시려면 ${pick.label}이 맞아요.<br><b>1kg으로 사서 ${pick.label}씩 소분 냉동하면 한 달 ${won(save)} 아낄 수 있어요.</b>`;
+  }
+  const BUY={250:['iE0KWuCJDo','250g'],500:['iE0QV3lhzE','250g × 2'],1000:['iE0R9r9DnE','1kg']};
+  if(perDay>0){
+    const g=(pick===k||pick.fits)?1000:250, b=BUY[g];
+    t+=`<a class="tip-buy" href="https://link.coupang.com/a/${b[0]}" target="_blank" rel="sponsored nofollow noopener">곰곰 콜롬비아 블렌드 ${b[1]} 쿠팡에서 보기 ›</a>`;
   }
   $('tip').innerHTML=t;
   document.querySelectorAll('#shop .item').forEach(a=>a.classList.toggle('pick',perDay>0&&+a.dataset.g===pick.g));

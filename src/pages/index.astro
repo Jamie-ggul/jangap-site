@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="잔값 | 원두 1kg·커피머신·캡슐 1잔 비용 비교" description="원두 1kg은 몇 잔, 며칠 갈까요? 커피 원두 추천, 가정용 커피머신 추천, 네스프레소 캡슐 비교, 사무실 커피머신 렌탈 비용까지 커피 한 잔 값을 숫자로 비교해요." path="/" home wide disclose="이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+<Base disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 계산 결과는 판매 상품과 관계없이 같은 기준으로 나옵니다." title="잔값 | 원두 1kg·커피머신·캡슐 1잔 비용 비교" description="원두 1kg은 몇 잔, 며칠 갈까요? 커피 원두 추천, 가정용 커피머신 추천, 네스프레소 캡슐 비교, 사무실 커피머신 렌탈 비용까지 커피 한 잔 값을 숫자로 비교해요." path="/" home wide disclose="이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
   
   <section class="hero" aria-labelledby="hero-h">
     <picture class="hero-ph">
@@ -118,11 +118,11 @@ import Base from '../layouts/Base.astro';
   <section class="data-sec" aria-labelledby="data-h">
     <div class="in">
       <h2 id="data-h">용량별 1잔 단가</h2>
-      <p class="sub">곰곰 콜롬비아 블렌드 홀빈, 1잔 15g 기준 · 2026년 12월 3일 가격</p>
+      <p class="sub">곰곰 콜롬비아 블렌드 홀빈, 1잔 15g 기준 · 2026년 12월 12일 쿠팡 판매가 · 누르면 상품으로 가요</p>
       <div class="rows">
-        <div class="row"><div class="rt"><b>250g</b><strong>659원</strong></div><div class="track"><i style="width:100%"></i></div></div>
-        <div class="row"><div class="rt"><b>500g</b><strong>640원</strong></div><div class="track"><i style="width:97%"></i></div></div>
-        <div class="row best"><div class="rt"><b>1kg <span class="badge">가장 싸요</span></b><strong>450원</strong></div><div class="track"><i style="width:68%"></i></div></div>
+        <a class="row" href="https://link.coupang.com/a/iE0KWuCJDo" target="_blank" rel="sponsored nofollow noopener"><div class="rt"><b>250g</b><strong>659원</strong></div><div class="track"><i style="width:100%"></i></div><span class="go">250g 10,990원 · 쿠팡에서 보기 ›</span></a>
+        <a class="row" href="https://link.coupang.com/a/iE0QV3lhzE" target="_blank" rel="sponsored nofollow noopener"><div class="rt"><b>500g</b><strong>640원</strong></div><div class="track"><i style="width:97%"></i></div><span class="go">250g × 2 21,320원 · 쿠팡에서 보기 ›</span></a>
+        <a class="row best" href="https://link.coupang.com/a/iE0R9r9DnE" target="_blank" rel="sponsored nofollow noopener"><div class="rt"><b>1kg <span class="badge">가장 싸요</span></b><strong>450원</strong></div><div class="track"><i style="width:68%"></i></div><span class="go">1kg 29,990원 · 쿠팡에서 보기 ›</span></a>
       </div>
       <a class="more" href="/coffee-beans-1kg/">내 하루 잔수로 다시 계산하기</a>
     </div>
@@ -201,7 +201,9 @@ import Base from '../layouts/Base.astro';
   .ask-tile svg{stroke:var(--body)}
 
   .data-sec .in{max-width:760px;margin:0 auto}
-  .row{padding:16px 0;border-top:1px solid var(--hair)}
+  .row{display:block;padding:16px 0;border-top:1px solid var(--hair);color:inherit;text-decoration:none}
+  .row .go{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--espresso)}
+  a.row:hover .go{text-decoration:underline}
   .row:last-child{border-bottom:1px solid var(--hair)}
   .rt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
   .rt b{font-size:17px;display:flex;align-items:center;gap:8px}
