@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-illy-coffee-machine.jpg" title="일리 커피머신 비교: Y3.3·X7.1·Y5 고르는 법과 캡슐 1잔 값" description="일리 커피머신은 전용 캡슐(아이퍼에스프레소)만 써요. Y3.3·X7.1·Y5 모델 차이와 일리 캡슐머신 vs 네스프레소 + 일리 호환 캡슐의 1잔 값·3년 비용을 비교해요." path="/illy-coffee-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 결과는 판매 상품과 관계없이 같은 기준으로 나옵니다.">
+  <PageHero slot="hero" eyebrow="머신 가이드" title="일리 커피머신 비교: Y3.3·X7.1·Y5" img="/img/band-capsule.webp" imgM="/img/band-capsule-m.webp" />
+
+  <p class="lead">일리 커피머신은 일리 전용 캡슐(아이퍼에스프레소)만 들어가요. 그래서 머신보다 먼저 정할 게 있어요. 일리 전용 캡슐로 마실지, 네스프레소 머신에 일리 호환 캡슐을 넣을지요. 잔수와 취향만 고르면 맞는 모델과 1잔 값, 머신값을 합친 3년 비용을 보여드려요.</p>
+
+  <section aria-label="취향 선택">
+    <p class="sentence">하루 <span class="nw"><input class="fill" id="cups" type="number" min="0.5" step="0.5" value="2" inputmode="decimal" aria-label="하루 잔수">잔</span> 마셔요.</p>
+    <p class="sentence sm">캡슐은
+      <span class="seg" role="group" aria-label="캡슐"><button type="button" data-c="own" aria-pressed="true">일리 전용 캡슐로</button><button type="button" data-c="nes" aria-pressed="false">일리 맛이면 호환도 OK</button></span>
+    </p>
+    <p class="sentence sm">주로
+      <span class="seg" role="group" aria-label="메뉴"><button type="button" data-d="esp" aria-pressed="true">에스프레소</button><button type="button" data-d="ame" aria-pressed="false">아메리카노</button><button type="button" data-d="latte" aria-pressed="false">라떼</button></span>
+    </p>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">맞는 일리 커피머신</h2>
+    <div class="pick-box">
+      <span class="ln" id="oLine">-</span>
+      <b id="oModel">-</b>
+      <span id="oWhy"></span>
+    </div>
+    <h3 class="sub-h"><span class="nw">3년 비용</span> <span class="nw">(머신 + 캡슐)</span></h3>
+    <div id="opts"></div>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <p class="note">비용 비교는 기본 모델끼리(일리 Y3.3 vs 네스프레소 에센자 미니)예요. 머신값은 국내 판매가라 행사에 따라 달라져요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="model-h">
+    <h2 id="model-h">일리 캡슐머신 모델 비교: Y3.3·X7.1·Y5</h2>
+    <p class="sec-p">세 모델 모두 같은 아이퍼에스프레소 캡슐을 써요. 차이는 크기, 물통, 우유 기능이에요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>모델</th><th>물통</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>Y3.3<small class="lnm">기본·입문</small></td><td class="n">약 750ml</td><td>폭 10cm 슬림형 · 에스프레소·룽고 · 컵 받침 높이 조절</td></tr>
+          <tr><td>Y5<small class="lnm">아메리카노</small></td><td class="n">0.8L</td><td>에스프레소·아메리카노 원터치 · 컵 크기 조절</td></tr>
+          <tr><td>X7.1<small class="lnm">라떼·디자인</small></td><td class="n">약 1.2L</td><td>레트로 디자인 · 15바 펌프 · 스팀 노즐(파나렐로)로 우유 거품</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Y3.3은 국내 일리 온라인 공식 판매처에서 179,000원(2026년 12월 14일)이에요. X7.1·Y5는 판매처와 색상마다 값이 달라 표에서 뺐어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="cap-h">
+    <h2 id="cap-h">일리 전용 캡슐 vs 일리호환캡슐 차이</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>일리 전용 캡슐</th><th>일리 호환 캡슐</th></tr></thead>
+        <tbody>
+          <tr><td>맞는 머신</td><td>일리 머신(Y3.3·X7.1·Y5 등)만</td><td>네스프레소 오리지널 머신</td></tr>
+          <tr><td>추출</td><td>2단계 추출 방식(아이퍼에스프레소)</td><td>네스프레소 머신 방식</td></tr>
+          <tr><td>1잔 캡슐값</td><td>약 1,028원 <small class="lnm">21개입 21,590원</small></td><td>약 545~910원 <small class="lnm">인텐소 50개·클라시코 20개</small></td></tr>
+          <tr><td>잘 맞는 사람</td><td>일리 머신 디자인과 전용 캡슐 맛을 원하는 사람</td><td>이미 네스프레소 머신이 있거나 1잔 값을 아끼려는 사람</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이름은 둘 다 "일리 캡슐"이라 헷갈리기 쉬워요. 살 때 상품명에 "아이퍼에스프레소(iperEspresso)"가 있는지, "네스프레소 호환"이 있는지 꼭 확인하세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="shop-h">
+    <h2 id="shop-h">일리커피머신·캡슐 쿠팡에서 보기</h2>
+    <p class="sec-p">위 결과에서 고른 캡슐 방식이 맨 위로 올라와요.</p>
+    <div id="shop">
+      <div class="sgrp" data-l="own">
+        <h3>일리 전용 (아이퍼에스프레소)</h3>
+        <div class="add-item soon"><span class="nm">일리 Y3.3 캡슐커피머신<small>입문 · 폭 10cm 슬림형</small></span><span class="pr">준비 중</span></div>
+        <div class="add-item soon"><span class="nm">일리 X7.1 캡슐커피머신<small>스팀 노즐 · 라떼용</small></span><span class="pr">준비 중</span></div>
+        <div class="add-item soon"><span class="nm">일리 아이퍼에스프레소 캡슐 21개입<small>일리 머신 전용</small></span><span class="pr">준비 중</span></div>
+      </div>
+      <div class="sgrp" data-l="nes">
+        <h3>네스프레소 머신 + 일리 호환 캡슐</h3>
+        <a class="add-item has-img" href="https://link.coupang.com/a/jpz5PLSj7c" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9265/390e6388c22d43ac728d379454362d8047ec168627f03025c3846f82ab67.png" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">네스프레소 에센자 미니 C30<small>오리지널 · 작은 크기 · 에스프레소·룽고</small></span><span class="pr">134,660원</span></a>
+        <a class="add-item" href="https://link.coupang.com/a/iFbS0EeV3Z" target="_blank" rel="sponsored nofollow noopener"><span class="nm">일리 인텐소 캡슐 50개<small>네스프레소 호환 · 다크 로스트, 1개 545원</small></span><span class="pr">27,250원</span></a>
+        <a class="add-item" href="https://link.coupang.com/a/iFbPVbQebs" target="_blank" rel="sponsored nofollow noopener"><span class="nm">일리 클라시코 캡슐 20개<small>네스프레소 호환 · 미디엄 로스트, 1개 910원</small></span><span class="pr">18,200원</span></a>
+      </div>
+    </div>
+    <div class="addon" id="addMilk" hidden>
+      <h3>라떼를 마신다면, 우유 거품기</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFkAg5ghhs" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86483452266729-b7c4e9be-3408-4cfa-a2b9-ea60cb909cbd.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">네스프레소 에어로치노 4<small>자동 · 데우기와 거품을 버튼 하나로</small></span><span class="pr">109,000원</span></a>
+    </div>
+    <p class="note">쿠팡 가격은 에센자 미니·에어로치노 2026년 12월 12일, 일리 호환 캡슐 12월 3일 판매가예요. 수시로 바뀌고 품절일 수 있어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>일리 캡슐을 네스프레소 머신에 쓸 수 있나요?</dt>
+      <dd>일리 전용 캡슐(아이퍼에스프레소)은 안 들어가요. 대신 일리가 네스프레소 오리지널 머신용으로 만든 일리 호환 캡슐이 따로 있어요. 상품명에 "네스프레소 호환"이 적힌 걸 고르면 돼요.</dd></div>
+      <div><dt>일리호환캡슐은 버츄오 머신에도 맞나요?</dt>
+      <dd>아니요. 일리 호환 캡슐은 네스프레소 오리지널 라인용이에요. 버츄오는 캡슐 모양과 추출 방식이 달라요. 라인 차이는 <a href="/nespresso-machine/">네스프레소 머신 비교</a>에서 볼 수 있어요.</dd></div>
+      <div><dt>일리캡슐머신과 네스프레소, 어느 쪽이 1잔 값이 싸요?</dt>
+      <dd>캡슐값만 보면 네스프레소 머신에 일리 호환 캡슐을 넣는 쪽이 싸요. 전용 캡슐은 1개 약 1,028원, 호환 캡슐은 약 545~910원이에요. 하루 2잔이면 한 달에 <span class="nw">약 7천~2만 9천 원</span> 차이가 나요. 위 계산기에 잔수를 넣으면 3년 비용으로 비교해드려요.</dd></div>
+      <div><dt>일리 커피머신으로 라떼를 만들 수 있나요?</dt>
+      <dd>X7.1은 스팀 노즐이 달려 있어 우유 거품을 바로 낼 수 있어요. Y3.3·Y5는 우유 기능이 없어서 우유 거품기를 따로 쓰면 돼요. 라떼 우유 비율은 <a href="/coffee-types/">커피 종류 한눈에</a>에 정리해뒀어요.</dd></div>
+      <div><dt>일리 원두로 마시고 싶다면요?</dt>
+      <dd>원두를 쓰려면 캡슐머신 대신 원두를 갈아 쓰는 머신이 필요해요. 캡슐·전자동·반자동 머신의 3년 비용은 <a href="/home-coffee-machine/">가정용 커피머신 고르기</a>에서 비교할 수 있어요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/illy-coffee-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 14일 확인)
+    <ul>
+      <li>Y3.3 물통 25.4oz(약 750ml)·크기 10 × 29.8 × 25.4cm·에스프레소·룽고·컵 받침 조절: <a href="https://www.illy.com/en-us/coffee-machines/capsule-coffee-machines/y3-3-iperespresso-espresso-coffee-machine/60586.html" rel="noopener" target="_blank">illy 미국 공식몰 Y3.3</a>. 국내 판매가 179,000원·모델명 641-Y3.3 E&amp;C·수입 (주)큐로홀딩스: <a href="https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=1695398568" rel="noopener" target="_blank">롯데아이몰 [일리온라인공식] Y3.3</a>.</li>
+      <li>X7.1 물통 40oz(약 1.2L)·15바 펌프·파나렐로 스팀 노즐·아이퍼에스프레소 2단계 추출: <a href="https://www.illy.com/en-us/coffee-machines/capsule-coffee-machines/francis-francis-x7-1-black/6591.html" rel="noopener" target="_blank">illy 미국 공식몰 X7.1</a>.</li>
+      <li>Y5 물통 0.8L·에스프레소·아메리카노·크기 14.5 × 28.5 × 24.5cm: <a href="https://www.illy.com/en-gb/machines/espresso-machines/capsules-francis-francis-y5/60202.html" rel="noopener" target="_blank">illy 영국 공식몰 Y5</a>.</li>
+      <li>일리 전용 캡슐 21개입 21,590원(1개 약 1,028원)·일리 전용 머신만 호환: <a href="https://www.kurly.com/goods/5055258" rel="noopener" target="_blank">컬리 일리 커피 캡슐 21개입</a>(12월 14일).</li>
+      <li>일리 호환 캡슐(클라시코 20개 18,200원·인텐소 50개 27,250원)과 에센자 미니 C30 134,660원: 쿠팡 판매가, <a href="/nespresso-capsule/">네스프레소 캡슐 고르기</a>·<a href="/nespresso-machine/">네스프레소 머신 비교</a>와 같은 기준. 3년 = 365일 × 3, 1잔 = 캡슐 1개로 계산했어요.</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Andrijana Bozic / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.sentence.sm{font-size:var(--s3);margin:16px 0 4px}
+.sentence.sm .seg{margin-left:8px;vertical-align:middle}
+.pick-box{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--crema);border:1px solid var(--espresso);border-radius:10px}
+.pick-box .ln{font-size:var(--s1);font-weight:700;color:var(--espresso)}
+.pick-box b{font-size:var(--s4);letter-spacing:-.5px}
+.pick-box span:last-child{color:var(--body)}
+.sub-h{margin:24px 0 0;font-size:var(--s3)}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.tt td .lnm{display:block;font-weight:400;font-size:var(--s1);color:var(--muted)}
+.tt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sgrp h3{margin:20px 0 4px;font-size:var(--s3)}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 추천 모델 (가격은 국내 판매가를 확인한 것만 계산에 씀)
+const PICK={
+ own:{
+  esp:['일리 전용 캡슐','일리 Y3.3','폭 10cm 슬림형 기본 모델이에요. 에스프레소·룽고면 충분해요.'],
+  ame:['일리 전용 캡슐','일리 Y5','에스프레소와 아메리카노를 버튼 하나로 내려요.'],
+  latte:['일리 전용 캡슐','일리 X7.1','스팀 노즐이 달려 있어 우유 거품을 바로 낼 수 있어요.'],
+ },
+ nes:{
+  esp:['네스프레소 + 일리 호환 캡슐','에센자 미니 + 일리 인텐소','캡슐값이 가장 싸요. 진한 맛이 싫으면 클라시코로 바꾸면 돼요.'],
+  ame:['네스프레소 + 일리 호환 캡슐','에센자 미니 + 일리 클라시코','룽고로 내리고 뜨거운 물을 더하면 아메리카노가 돼요.'],
+  latte:['네스프레소 + 일리 호환 캡슐','에센자 미니 + 에어로치노 4','기본 머신에 우유 거품기를 붙이면 라떼까지 돼요.'],
+ },
+};
+const Y33=179000, ESS=134660, AERO=109000;
+const CAP={own:21590/21, cl:910, it:545};
+let c='own', d='esp';
+function seg(attr,set){const bs=document.querySelectorAll('['+attr+']');bs.forEach(x=>x.onclick=()=>{set(x.getAttribute(attr));bs.forEach(y=>y.setAttribute('aria-pressed',String(y===x)));draw();});}
+seg('data-c',x=>c=x);seg('data-d',x=>d=x);
+$('cups').addEventListener('input',draw);
+function draw(){
+  const cups=Math.max(0,parseFloat($('cups').value)||0), n=cups*365*3;
+  const p=PICK[c][d];
+  $('oLine').textContent=p[0];
+  $('oModel').textContent=p[1];
+  $('oWhy').textContent=p[2];
+  const opts=[
+    {name:'일리 전용 캡슐',sub:'Y3.3 '+won(Y33)+' · <span class="nw">캡슐 1개 약 '+won(CAP.own)+'</span>',m:Y33,c:CAP.own},
+    {name:'일리 호환 클라시코',sub:'에센자 미니 '+won(ESS)+' · <span class="nw">캡슐 1개 '+won(CAP.cl)+'</span>',m:ESS,c:CAP.cl},
+    {name:'일리 호환 인텐소',sub:'에센자 미니 '+won(ESS)+' · <span class="nw">캡슐 1개 '+won(CAP.it)+'</span>',m:ESS,c:CAP.it},
+  ];
+  opts.forEach(o=>o.t=o.m+o.c*n);
+  const min=opts.reduce((a,b)=>a.t<=b.t?a:b), max=Math.max(...opts.map(o=>o.t),1);
+  $('opts').innerHTML=opts.map(o=>`
+    <div class="opt${o===min?' pick':''}">
+      <div class="name">${o.name}${o===min?'<span class="badge">최저</span>':''}<small>${o.sub}</small></div>
+      <div class="won">${won(o.t)}<span class="per">머신 ${won(o.m)} 포함</span></div>
+      <div class="bar"><i style="width:${(o.t/max*100).toFixed(1)}%"></i></div>
+    </div>`).join('');
+  let t;
+  if(cups<=0) t='하루 잔수를 입력해주세요.';
+  else{
+    const mo=cups*30;
+    t=`한 달 캡슐값은 전용 캡슐 <b>${won(CAP.own*mo)}</b>, 호환 클라시코 ${won(CAP.cl*mo)}, 인텐소 ${won(CAP.it*mo)}이에요.`;
+    const gap=opts[0].t-opts[1].t;
+    if(gap>0) t+=`<br>3년이면 일리 전용 캡슐이 호환 클라시코보다 <b>${won(gap)} 더 들어요.</b>`;
+    if(d==='latte') t+=c==='own'?'<br>X7.1은 국내 판매가가 판매처마다 달라 비용은 Y3.3 기준이에요.':`<br>라떼라면 에어로치노 4(${won(AERO)})가 더 들어요.`;
+    if(c==='own'&&d==='ame') t+='<br>Y5는 국내 판매가가 판매처마다 달라 비용은 Y3.3 기준이에요.';
+  }
+  $('tip').innerHTML=t;
+  $('addMilk').hidden=d!=='latte';
+  const box=$('shop'), gs=[...box.querySelectorAll('.sgrp')];
+  gs.sort((a,b)=>(b.dataset.l===c)-(a.dataset.l===c)).forEach(g=>box.appendChild(g));
+}
+draw();
+</script>
