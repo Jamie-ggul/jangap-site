@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-mix-coffee-machine.jpg" title="믹스커피 자판기 추천: 동구전자 모델 비교와 1잔 값" description="믹스커피 자판기, 하루 몇 잔부터 사는 게 이득일까요? 동구전자 커피머신 VEN-501·VEN-502·VEN-602S·DG-808 차이와 가격을 비교하고, 스틱 믹스·렌탈과의 한 달 비용을 계산해보세요." path="/mix-coffee-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 또 이 페이지 운영자는 서울 지역 사무실 원두 구독(머신 렌탈·관리 포함) 서비스를 준비 중입니다. 계산 결과는 공개된 가격 기준이며, 특정 업체에 유리하게 조정하지 않았습니다.">
+  <PageHero slot="hero" eyebrow="사무실 커피 가이드" title="믹스커피 자판기, 하루 몇 잔부터 이득일까?" img="/img/band-office.webp" imgM="/img/band-office-m.webp" />
+
+  <p class="lead">믹스커피 자판기는 작은 모델이 40만~60만 원대예요. 하루 잔수와 믹스 종류만 고르면, 맞는 모델과 한 달 비용을 스틱 믹스·렌탈과 나란히 보여드려요.</p>
+
+  <section aria-label="사용 정보 입력">
+    <p class="sentence">
+      <span class="nw">하루 <input class="fill" id="cups" type="number" min="0" value="30" inputmode="numeric" aria-label="하루 전체 잔수">잔씩,</span>
+      <span class="nw">한 달 <input class="fill" id="days" type="number" min="1" max="31" value="21" inputmode="numeric" aria-label="월 사용일">일</span> 마셔요.
+    </p>
+    <div class="pickrow"><span class="q">믹스 종류는</span>
+      <span class="seg" role="group" aria-label="믹스 종류"><button type="button" data-k="1" aria-pressed="false">1종</button><button type="button" data-k="2" aria-pressed="true">2종</button><button type="button" data-k="3" aria-pressed="false">3종</button><button type="button" data-k="fk" aria-pressed="false">설탕·프림 따로</button></span>
+    </div>
+    <div class="pickrow"><span class="q">동전을</span>
+      <span class="seg" role="group" aria-label="동전 사용"><button type="button" data-c="0" aria-pressed="true">안 받아요</button><button type="button" data-c="1" aria-pressed="false">받아요</button></span>
+    </div>
+
+    <details class="adv">
+      <summary>단가 직접 바꾸기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
+      <div class="grid g3">
+        <div><label for="price">기계값 (원)</label><input id="price" type="number" min="0" step="10000" value="510000" inputmode="numeric"></div>
+        <div><label for="kg">자판기용 믹스 1kg (원)</label><input id="kg" type="number" min="0" step="100" value="7219" inputmode="numeric"></div>
+        <div><label for="gram">믹스 1잔 (g)</label><input id="gram" type="number" min="5" max="30" value="12" inputmode="numeric"></div>
+        <div><label for="stick">스틱 믹스 1개 (원)</label><input id="stick" type="number" min="0" step="10" value="147" inputmode="numeric"></div>
+        <div><label for="elec">자판기 전기세 월 (원)</label><input id="elec" type="number" min="0" step="1000" value="15000" inputmode="numeric"></div>
+        <div><label for="rent">자판기 렌탈 월 (원)</label><input id="rent" type="number" min="0" step="5000" value="50000" inputmode="numeric"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">맞는 모델과 한 달 비용</h2>
+    <div class="rec">
+      <p class="rec-t" id="rName"></p>
+      <p id="rWhy"></p>
+    </div>
+    <div id="opts"></div>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <p class="note">구매는 기계값을 3년(36개월)으로 나눈 값이에요. 종이컵과 물값, 수리비는 뺐어요. 1잔 12g은 스틱 1개와 같은 양으로 맞춘 값이고, 자판기는 설정에 따라 달라져요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="buy-h">
+    <h2 id="buy-h">같이 볼 상품</h2>
+    <div class="addon notm">
+      <h3>자판기용 믹스</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/jjTK9k4k2e" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/9e6e/d5c9f8b48c8f33aa4a1e0fbd174de6acdeed9e7790998ccd7f4911a24325.png" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">동서 맥스웰 마일드 커피믹스 자판기용<small>800g × 10봉 · 12g씩 쓰면 1잔 약 87원</small></span><span class="pr">57,750원</span></a>
+      <h3 class="h3gap">믹스커피 자판기</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/jyBXcp3IKi" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0da9/12db6790f339d2ac9dddf0657f549b50352396d0734afbe4311a6667687c.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">동구전자 티타임 VEN-502<small>믹스 2종 · 물통 2.7L · 가장 무난한 크기</small></span><span class="pr">510,000원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/jyBXwmj04O" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/34c5/35676eead5eaf98cbe0b20809808eb43560b5b4bd3efd0cb8a30a614151c.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">동구전자 VEN-501<small>믹스 1종 · 한 가지만 마시는 곳</small></span><span class="pr">466,000원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/jyBXQgZT1U" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6778/a760087ef448b94febabceb51f2a934ae8fa9119fbb31b20aae555c7396c.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">동구전자 DG-808F3M<small>믹스 3종 · 물통 5L · 100원 동전 사용</small></span><span class="pr">787,000원</span></a>
+      <a class="add-item has-img" href="https://link.coupang.com/a/jyBYC7dSvI" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5072/a5dbded5db19f7f5382b687b454453cf16c326142bc29a67a13f620d7a9c.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">이림 EL-802<small>믹스 2종 · 동구전자 대신 볼 만한 모델</small></span><span class="pr">458,900원</span></a>
+      <p class="note">가격은 쿠팡 판매가예요(믹스 12월 9일, 자판기 12월 17일). 수시로 바뀌고 품절일 수 있어요.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="model-h">
+    <h2 id="model-h">동구전자 커피자판기 모델 비교</h2>
+    <p class="sec-p">작은 믹스커피 자판기는 동구전자 '티타임' 제품이 많아요. 이름이 비슷해 보여도 들어가는 믹스 종류와 물통 크기가 달라요. 비교하기 좋게 이림 제품도 하나 넣었어요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>모델</th><th>믹스</th><th>물통</th><th>온라인 가격</th></tr></thead>
+        <tbody>
+          <tr><td>VEN-501<small>818W</small></td><td>1종</td><td>2.7L</td><td>466,000원</td></tr>
+          <tr><td>VEN-502<small>818W · 12kg</small></td><td>2종</td><td>2.7L</td><td>510,000원</td></tr>
+          <tr><td>VEN-602S<small>1250W · 14kg</small></td><td>2종</td><td>미확인</td><td>약 58만 원</td></tr>
+          <tr><td>DG-808F3M<small>800W · 26kg</small></td><td>3종</td><td>5L</td><td>787,000원</td></tr>
+          <tr><td>DG-808FK</td><td>커피·프림·설탕 따로</td><td>미확인</td><td>약 67만 원</td></tr>
+          <tr><td>이림 EL-802<small>1300W</small></td><td>2종</td><td>미확인</td><td>458,900원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">원 단위 가격은 쿠팡 판매가(12월 17일), '약 ○만 원'은 가격비교 사이트 기준(10월)이에요. DG-808F3M은 가격비교 사이트 최저가(66만 5천 원)가 쿠팡보다 낮으니 비교해 보세요. '미확인'은 믿을 만한 자료에서 숫자를 찾지 못한 칸이에요. 사기 전에 상품 페이지에서 꼭 확인하세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">믹스커피 머신 고를 때 볼 4가지</h2>
+    <ol class="check">
+      <li><b>믹스 종류.</b> 모두 같은 믹스를 마신다면 1종으로 충분해요. 율무차나 코코아도 놓고 싶다면 2종 이상이 필요해요.</li>
+      <li><b>물통 크기.</b> 믹스 1잔에 물 100ml를 쓰면 2.7L는 약 27잔, 5L는 약 50잔이에요. 하루 50잔이 넘으면 정수기에 바로 잇는 직수 연결이나 큰 생수통을 쓰는 쪽이 편해요.</li>
+      <li><b>동전 사용.</b> DG-808F3M은 100원 동전만 받고, 거스름돈은 나오지 않아요. 다른 모델은 동전을 쓸 수 있는지 판매처에 물어보세요.</li>
+      <li><b>세척.</b> VEN-502와 DG-808F3M에는 자동세척 기능이 있어요. 그래도 믹스가 섞이는 부분과 원료통은 직접 씻어야 해요.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="cost-h">
+    <h2 id="cost-h">스틱 믹스보다 정말 쌀까요?</h2>
+    <p class="sec-p">재료값은 자판기용 믹스가 싸요. 같은 12g으로 보면 스틱은 약 147원, 자판기용 대용량 믹스는 약 87원이에요. 1잔에 60원쯤 아끼는 셈이에요.</p>
+    <p class="sec-p">대신 기계값과 전기세가 들어요. 51만 원짜리를 3년 쓰고 전기세를 월 1만 5천 원으로 잡으면, <b>한 달 21일 기준 하루 24잔은 마셔야 스틱보다 싸져요.</b> 그보다 적게 마신다면 전기포트와 스틱이 더 싸요. 이때 자판기는 돈보다 편리함을 사는 거예요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="law-h">
+    <h2 id="law-h">돈을 받고 팔면 영업신고가 필요해요</h2>
+    <p class="sec-p">믹스를 물에 타서 내주는 자판기로 커피를 팔면 '식품자동판매기영업' 신고 대상이에요. 위생교육 수료증과 건강진단결과서 등을 준비해 관할 구청이나 시청에 신고해요. 신고한 뒤에는 이런 관리 기준도 지켜야 해요.</p>
+    <ul class="dots">
+      <li>재료가 섞이는 부분, 급수통, 급수 호스를 하루 한 번 이상 씻거나 소독하기</li>
+      <li>위생 상태와 고장 여부를 매일 점검하고, 점검표를 자판기에 붙여두기</li>
+      <li>영업신고번호와 고장 났을 때 연락할 번호를 앞면에 적어두기</li>
+    </ul>
+    <p class="note">직원이나 손님에게 무료로만 줄 때도 신고해야 하는지는 공식 안내에서 확인하지 못했어요. 설치하기 전에 관할 구청 위생과에 물어보세요.</p>
+  </section>
+
+  <section class="band" aria-labelledby="lead-h">
+    <h2 id="lead-h">믹스 말고 원두를 찾는 분이 많다면</h2>
+    <p>인원수를 넣으면 원두·캡슐·카페 커피의 월 비용을 비교해볼 수 있어요. 서울 지역 사무실은 원두 구독 견적도 남길 수 있어요.</p>
+    <a class="btn" href="/office-coffee-cost/">사무실 커피 비용 계산하기</a>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>믹스커피 자판기 가격은 얼마예요?</dt>
+      <dd>작은 탁상형 새 제품은 쿠팡에서 약 46만~79만 원이에요(12월 17일). 믹스 종류가 많아질수록 비싸지는 편이에요.</dd></div>
+      <div><dt>동구전자 VEN-501과 VEN-502는 뭐가 달라요?</dt>
+      <dd>가장 큰 차이는 믹스 종류예요. 501은 1종, 502는 원료통이 2개라 2종을 넣을 수 있어요. 소비전력(818W)과 물통(2.7L)은 같고, 쿠팡 가격 차이는 4만 4천 원이에요(12월 17일). 믹스를 두 가지 이상 쓸 거라면 502가 무난해요.</dd></div>
+      <div><dt>스틱 믹스를 뜯어서 넣어도 돼요?</dt>
+      <dd>스틱을 통째로 넣는 기계는 아니에요. 원료통에 가루를 부어두고 쓰는 방식이라, 봉지를 하나씩 뜯는 것보다 자판기용 대용량 믹스가 편하고 값도 싸요.</dd></div>
+      <div><dt>믹스커피 머신과 커피자판기는 다른 거예요?</dt>
+      <dd>작은 모델은 같은 제품을 두 이름으로 부르는 경우가 많아요. 동전이 필요하면 상품 설명에 '주화 사용'이 있는지 보세요.</dd></div>
+      <div><dt>동구전자 커피머신 중에 원두 모델도 있어요?</dt>
+      <dd>네, '베누스타'라는 원두 자판기가 있어요. DSK-118-FB는 온라인에서 약 197만 원이라 믹스 모델보다 훨씬 비싸요. 원두가 목적이라면 <a href="/auto-coffee-machine/">전자동 커피머신 비교</a>도 같이 보세요.</dd></div>
+      <div><dt>사는 것과 렌탈 중 뭐가 나아요?</dt>
+      <dd>3년 이상 쓸 거라면 사는 쪽이 보통 싸요. 51만 원을 36개월로 나누면 월 약 1만 4천 원이에요. 관리까지 맡기고 싶다면 <a href="/coffee-vending-machine/">커피자판기 렌탈 비용</a>에서 무상임대 조건까지 비교해보세요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/mix-coffee-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 17일 확인, 가격은 판매처마다 다릅니다)
+    <ul>
+      <li>VEN-502: 818W, 원료통 2개, 물통 2.7L, 12kg, 자동세척, 최저가 479,390원: <a href="https://prod.danawa.com/info/?pcode=5526484" rel="noopener" target="_blank">다나와</a>(10월 22일 저장본).</li>
+      <li>VEN-501: 818W, 2.7L, 최저가 474,690원: <a href="https://prod.danawa.com/info/?pcode=2953981" rel="noopener" target="_blank">다나와</a>(10월 22일 저장본).</li>
+      <li>VEN-602S 579,990원·1250W, DG-808FK 669,990원, 이림 EL-802 428,990원·1300W, 베누스타 DSK-118-FB 1,969,990원: <a href="https://prod.danawa.com/list/?cate=1032069" rel="noopener" target="_blank">다나와 커피자판기 목록</a>(10월 11일 저장본). VEN-602S 무게: <a href="https://coffeeliter.com/50/?idx=6" rel="noopener" target="_blank">커피리터</a>.</li>
+      <li>DG-808F3M: 믹스차 3종, 800W, 물탱크 5L, 26kg, 100원 전용·동전 반환 장치 없음, 자동세척, 최저가 665,000원: <a href="https://price.enuri.com/catalog/756635" rel="noopener" target="_blank">에누리</a>(12월 17일).</li>
+      <li>스틱 1개 147원 = 맥심 모카골드 마일드 12g × 420개 61,900원 ÷ 420: <a href="https://www.costco.co.kr/Maxim/Maxim-Mocha-Gold-Coffee-Mix-12g-x-210T-x-2/p/512933" rel="noopener" target="_blank">코스트코</a>. 물 90~100ml: <a href="https://www.ssg.com/item/itemView.ssg?itemId=0000006610533" rel="noopener" target="_blank">SSG 상품 안내</a>.</li>
+      <li>쿠팡 판매가(12월 17일): VEN-502 510,000원, VEN-501 466,000원, DG-808F3M 787,000원, 이림 EL-802 458,900원.</li>
+      <li>자판기용 믹스 1잔 약 87원 = 800g × 10봉 57,750원(쿠팡, 12월 9일) ÷ 8kg × 12g. 12g은 잔값이 스틱과 맞춰 정한 비교용 기준.</li>
+      <li>렌탈 월 5만 원(시세 5만~15만 원의 하단), 전기세 월 1만 5천 원(소형 1만 5천~2만 5천 원의 하단): <a href="https://blog.hansungshowcase.kr/japangiitdae-wol-3manwon-2026nyeon-gyeyak-jeon-moreumyeon-100-sonhaeboknida" rel="noopener" target="_blank">한성쇼케이스 블로그</a>.</li>
+      <li>손익 기준: (510,000 ÷ 36 + 15,000) ÷ (147 − 86.6) ≈ 월 483잔 ÷ 21일 ≈ 23.0 → 올려서 하루 24잔.</li>
+      <li>영업신고: <a href="https://geumcheon.go.kr/health/contents.do?key=1523" rel="noopener" target="_blank">금천구 보건소</a>. 위생 관리 기준: <a href="https://www.gimje.go.kr/health/index.gimje?menuCd=DOM_000000803002004004" rel="noopener" target="_blank">김제시 보건소 영업자 준수사항</a>.</li>
+    </ul>
+  </div>
+  <p slot="credit">상단 사진: Andrijana Bozic / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0}
+.pickrow .q{font-weight:700;font-size:var(--s3);min-width:88px}
+.pickrow .seg{font-size:var(--s2)}
+.pickrow .seg button{white-space:nowrap}
+.rec{border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 8px}
+.rec p{margin:0;color:var(--body)}
+.rec .rec-t{font-weight:700;font-size:var(--s4);color:var(--espresso);margin-bottom:4px}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto;margin:0 0 16px}
+.tt th,.tt td{text-align:left;vertical-align:top;padding-right:10px}
+.tt td:first-child,.tt td:last-child{white-space:nowrap}
+.tt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.dots{margin:0 0 16px;padding-left:18px;color:var(--body)}
+.dots li{margin:6px 0}
+.addon.notm{margin-top:0}
+.addon .h3gap{margin-top:20px}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+.band .btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const M={
+  '1':{n:'동구전자 VEN-501',p:466000,w:2.7,why:'믹스 한 가지만 쓰는 곳에 맞는 작은 모델이에요.'},
+  '2':{n:'동구전자 VEN-502',p:510000,w:2.7,why:'원료통이 2개라 두 가지를 넣을 수 있어요. 자동세척 기능도 있어요.'},
+  '3':{n:'동구전자 DG-808F3M',p:787000,w:5,why:'믹스 3종을 넣을 수 있고 물통이 5L로 커요. 100원 동전도 쓸 수 있어요.'},
+  'fk':{n:'동구전자 DG-808FK',p:670000,w:0,why:'커피·프림·설탕이 따로 들어가서 여러 가지 맛으로 뽑을 수 있어요.'}
+};
+let kind='2',coin='0';
+const model=()=>coin==='1'?M['3']:M[kind];
+function bind(attr,set){
+  const bs=document.querySelectorAll('['+attr+']');
+  bs.forEach(b=>b.onclick=()=>{set(b.getAttribute(attr));bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('price').value=model().p;calc();});
+}
+bind('data-k',v=>kind=v); bind('data-c',v=>coin=v);
+function calc(){
+  const day=num('cups'), days=num('days'), cups=day*days, m=model();
+  $('rName').textContent=m.n;
+  let why=m.why;
+  if(coin==='1'&&kind==='fk') why='동전 사용이 확인된 모델이에요. 다만 설탕·프림 조절이 되는 DG-808FK와는 달라서, 둘 다 필요하면 판매처에 DG-808FK의 동전 옵션을 물어보세요.';
+  else if(coin==='1') why='사양표에서 동전 사용이 확인된 모델이에요. 100원 동전만 받고 거스름돈은 나오지 않아요.';
+  if(m.w&&day>0){const r=Math.ceil(day*0.1/m.w-1e-9); why+=` 물통이 ${m.w}L라 하루 ${day.toLocaleString('ko-KR')}잔이면 물을 ${r}번 채워야 해요.`;}
+  $('rWhy').textContent=why;
+  const mix=num('gram')*num('kg')/1000, st=num('stick'), el=num('elec'), price=num('price');
+  const list=[
+    {name:'스틱 믹스 + 전기포트',note:'스틱값만',v:cups*st},
+    {name:'믹스커피 자판기 구매',note:'기계값 ÷ 36개월 + 믹스 + 전기세',v:price/36+cups*mix+el},
+    {name:'믹스커피 자판기 렌탈',note:'렌탈료 + 믹스 + 전기세',v:num('rent')+cups*mix+el}
+  ];
+  const max=Math.max(...list.map(o=>o.v),1), min=Math.min(...list.map(o=>o.v));
+  let picked=false;
+  $('opts').innerHTML=list.map(o=>{
+    const pick=!picked&&cups>0&&o.v===min; if(pick)picked=true;
+    return `<div class="opt${pick?' pick':''}">
+      <div class="name">${o.name}${pick?'<span class="badge">최저</span>':''}<small>${o.note}</small></div>
+      <div class="won">${won(o.v)}<span class="per">1잔 ${cups>0?won(o.v/cups):'-'}</span></div>
+      <div class="bar"><i style="width:${(o.v/max*100).toFixed(1)}%"></i></div>
+    </div>`}).join('');
+  const save=cups*(st-mix)-el, gap=st-mix;
+  const need=gap>0&&days>0?Math.ceil((price/36+el)/gap/days):0;
+  let t;
+  if(cups<=0) t='하루 잔수와 사용일을 입력해주세요.';
+  else if(gap<=0) t='이 단가라면 스틱 믹스가 더 싸요. 자판기는 편리함을 보고 고르세요.';
+  else if(save<=0) t=`이 잔수라면 <b>스틱 믹스가 더 싸요.</b><br>3년 안에 본전을 찾으려면 하루 약 ${need.toLocaleString('ko-KR')}잔은 마셔야 해요.`;
+  else{
+    const mo=Math.ceil(price/save);
+    t=mo<=36?`스틱보다 매달 ${won(save)}을 아껴서, <b><span class="nw">약 ${mo}개월이면</span> 기계값을 뽑아요.</b><br>3년 기준으로는 하루 약 ${need.toLocaleString('ko-KR')}잔부터 이득이에요.`
+      :`기계값을 뽑는 데 <b>3년이 넘게 걸려요.</b><br>3년 안에 본전을 찾으려면 하루 약 ${need.toLocaleString('ko-KR')}잔은 마셔야 해요.`;
+  }
+  $('tip').innerHTML=t;
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+calc();
+</script>

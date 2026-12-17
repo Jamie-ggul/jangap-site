@@ -1,6 +1,7 @@
 // RSS feed for Naver/Google discovery. Add new pages to the top of `items`.
 const site = 'https://jangap.com';
 const items = [
+  { path: '/mix-coffee-machine/', title: '믹스커피 자판기 추천: 동구전자 모델 비교와 1잔 값', desc: '동구전자 VEN-501·VEN-502·VEN-602S·DG-808 믹스커피 자판기의 차이와 가격, 스틱 믹스·렌탈과의 한 달 비용 비교.', date: '2026-12-17T12:00:00+09:00' },
   { path: '/illy-coffee-machine/', title: '일리 커피머신 비교: Y3.3·X7.1·Y5 고르는 법과 캡슐 1잔 값', desc: '일리 커피머신 Y3.3·X7.1·Y5의 물통·우유 기능 차이와, 일리 전용 캡슐 vs 네스프레소용 일리 호환 캡슐의 1잔 값·머신값 포함 3년 비용 비교.', date: '2026-12-14T12:00:00+09:00' },
   { path: '/nespresso-machine/', title: '네스프레소 커피머신 비교: 오리지널 vs 버츄오, 모델별 가격과 고르는 법', desc: '네스프레소 머신을 오리지널·버츄오 라인과 컵 크기·우유 여부로 고르고, 모델별 공식 정가와 머신값+캡슐값 3년 비용을 비교.', date: '2026-12-10T12:00:00+09:00' },
   { path: '/coffee-vending-machine/', title: '커피자판기 렌탈 비용: 무상임대·커피머신 렌탈 월 비용 비교', desc: '커피자판기 렌탈과 원두 커피머신 렌탈, 무상임대의 월 비용·1잔 값을 인원수로 계산하고 업소용 커피머신·커피 케이터링과의 차이, 계약 전 확인할 점을 정리.', date: '2026-12-07T12:00:00+09:00' },
