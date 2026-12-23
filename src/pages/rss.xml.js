@@ -1,6 +1,7 @@
 // RSS feed for Naver/Google discovery. Add new pages to the top of `items`.
 const site = 'https://jangap.com';
 const items = [
+  { path: '/portable-coffee-machine/', title: '휴대용 커피머신 추천: 미니·소형·캠핑 커피머신 고르는 법', desc: '캠핑·여행·원룸·사무실에서 전기와 끓인 물 조건으로 고르는 휴대용 커피머신. 수동·충전식 휴대용 에스프레소머신, 미니 캡슐·소형 커피머신, 캠핑 핸드드립과 휴대용 커피그라인더 비교.', date: '2026-12-24T12:00:00+09:00' },
   { path: '/jura-coffee-machine/', title: '유라 커피머신 vs 드롱기·밀리타: 전자동 브랜드 비교와 고르는 법', desc: '유라·드롱기·밀리타 전자동 커피머신을 가격, 추출부 관리, 우유 기능, 크기로 비교하고 예산·라떼 취향별 모델과 머신값 포함 1잔 값을 계산.', date: '2026-12-21T12:00:00+09:00' },
   { path: '/mix-coffee-machine/', title: '믹스커피 자판기 추천: 동구전자 모델 비교와 1잔 값', desc: '동구전자 VEN-501·VEN-502·VEN-602S·DG-808 믹스커피 자판기의 차이와 가격, 스틱 믹스·렌탈과의 한 달 비용 비교.', date: '2026-12-17T12:00:00+09:00' },
   { path: '/illy-coffee-machine/', title: '일리 커피머신 비교: Y3.3·X7.1·Y5 고르는 법과 캡슐 1잔 값', desc: '일리 커피머신 Y3.3·X7.1·Y5의 물통·우유 기능 차이와, 일리 전용 캡슐 vs 네스프레소용 일리 호환 캡슐의 1잔 값·머신값 포함 3년 비용 비교.', date: '2026-12-14T12:00:00+09:00' },

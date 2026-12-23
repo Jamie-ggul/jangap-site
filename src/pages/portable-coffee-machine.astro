@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-portable-coffee-machine.jpg" title="휴대용 커피머신 추천: 미니·소형·캠핑 커피머신 고르는 법" description="휴대용 커피머신은 전기가 있는지, 뜨거운 물을 구할 수 있는지부터 보면 쉬워요. 수동 휴대용 에스프레소머신, 충전식, 미니 캡슐·소형 커피머신, 캠핑용 핸드드립·휴대용 커피그라인더를 상황별로 골라드려요." path="/portable-coffee-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+  <PageHero slot="hero" eyebrow="도구 가이드" title="휴대용 커피머신 추천: 캠핑·미니까지" img="/img/band-machine.webp" imgM="/img/band-machine-m.webp" />
+
+  <p class="lead">휴대용 커피머신을 고를 때는 브랜드보다 "어디서 쓰는지"가 먼저예요. 콘센트가 있는지, 끓인 물을 구할 수 있는지에 따라 맞는 종류가 완전히 달라져요. 아래에서 상황만 고르면 맞는 종류와 상품을 바로 보여드려요.</p>
+
+  <section aria-label="사용 상황 선택">
+    <p class="sentence">쓰는 곳은
+      <span class="seg" role="group" aria-label="쓰는 곳"><button type="button" data-w="camp" aria-pressed="true">캠핑</button><button type="button" data-w="trip" aria-pressed="false">여행</button><button type="button" data-w="room" aria-pressed="false">원룸</button><button type="button" data-w="desk" aria-pressed="false">사무실</button></span>
+    </p>
+    <p class="sentence">그곳엔
+      <span class="seg" role="group" aria-label="전기와 물"><button type="button" data-p="plug" aria-pressed="false">콘센트 있음</button><button type="button" data-p="hot" aria-pressed="true">끓인 물만</button><button type="button" data-p="none" aria-pressed="false">둘 다 없음</button></span>
+    </p>
+    <p class="sentence">마시는 건
+      <span class="seg" role="group" aria-label="커피 종류"><button type="button" data-c="esp" aria-pressed="true">에스프레소</button><button type="button" data-c="big" aria-pressed="false">큰 컵 아메리카노</button></span>
+    </p>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">이 종류가 잘 맞아요</h2>
+    <p class="pick"><b id="oT">-</b></p>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="oM"></span>
+    </div>
+    <div class="addon">
+      <h3>추천 상품</h3>
+      <div id="oItems"></div>
+      <p class="note" id="oNote"></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="kind-h">
+    <h2 id="kind-h">휴대용 커피머신 종류 4가지 한눈에</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>수동 휴대용 에스프레소</th><th>충전식 휴대용 에스프레소</th><th>미니·소형 커피머신</th><th>캠핑 핸드드립</th></tr></thead>
+        <tbody>
+          <tr><td>전기</td><td>필요 없어요</td><td>충전해서 써요</td><td>콘센트 필요</td><td>필요 없어요</td></tr>
+          <tr><td>물</td><td>끓인 물을 부어요</td><td>찬물도 데워줘요</td><td>물통에 찬물</td><td>끓인 물을 부어요</td></tr>
+          <tr><td>예시</td><td>나노프레소 336g · 미니프레소 360g</td><td>아웃인 나노 670g</td><td>에센자 미니 · 테팔 미니</td><td>드리퍼 + 핸드밀</td></tr>
+          <tr><td>잘 맞는 사람</td><td>등산·캠핑, 짐을 줄이고 싶을 때</td><td>차박·출장, 물 끓이기 번거로울 때</td><td>원룸·사무실 책상</td><td>캠핑에서 여러 잔 내릴 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">무게는 제조사 공식 페이지 기준이에요(아래 "기준" 참고).</p>
+  </section>
+
+  <section class="sec" aria-labelledby="esp-h">
+    <h2 id="esp-h">휴대용 에스프레소머신: 수동 vs 충전식</h2>
+    <ul class="tips">
+      <li><b>수동(손 펌프)</b> 전기 없이 손으로 눌러 압력을 만들어요. 대신 물을 데우지 못해서 끓인 물을 부어야 해요. 와카코 나노프레소는 최대 18바·물통 80ml·원두 8g, 미니프레소 GR은 최대 8바·물통 70ml·원두 8g이에요. 한 번에 한 잔씩 뽑는다고 생각하면 돼요.</li>
+      <li><b>충전식(자가 가열)</b> 배터리로 물을 데우고 펌프까지 돌려줘요. 아웃인 나노는 찬물을 약 92℃까지 약 200초에 데운다고 해요. 다만 상온 물로는 한 번 충전에 최대 5잔이라, 뜨거운 물을 넣을수록 더 많이 뽑아요. 분쇄 원두와 네스프레소 오리지널 캡슐을 둘 다 쓸 수 있어요.</li>
+      <li><b>원두 vs 캡슐</b> 분쇄 원두를 쓰는 모델은 1잔 값이 싸지만 담고 다지는 손이 가요. 캡슐 겸용이면 간편한 대신 캡슐값이 들어요. 캡슐 1잔 값은 <a href="/nespresso-capsule/">네스프레소 캡슐 고르기</a>에서 비교할 수 있어요.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="mini-h">
+    <h2 id="mini-h">미니 커피머신·소형 커피머신: 집과 사무실이라면</h2>
+    <p class="sec-p">콘센트가 있다면 굳이 손으로 누를 필요가 없어요. 작게 나온 가정용 머신이 훨씬 편해요. 네스프레소 에센자 미니는 공식 사양상 가장 얇은 쪽이 8.4cm, 물통 0.6L, 예열 30초예요. 큰 컵으로 여러 잔이면 물통 0.6L·최대 6잔인 테팔 미니 커피메이커 같은 소형 드립 머신이 맞아요. 머신값과 캡슐·원두값을 합친 3년 비용은 <a href="/home-coffee-machine/">가정용 커피머신 고르기</a>에서 계산해 보세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="camp-h">
+    <h2 id="camp-h">캠핑 커피머신 고를 때 확인할 3가지</h2>
+    <ul class="tips">
+      <li><b>1. 캠핑장 전기 조건</b> 전기 사이트라도 쓸 수 있는 전력에 제한을 두는 곳이 많아요. 커피머신처럼 물을 데우는 기기는 전력을 많이 써요. 가져가기 전에 캠핑장 안내를 꼭 확인하세요.</li>
+      <li><b>2. 물을 끓일 방법</b> 수동 휴대용 에스프레소와 핸드드립은 끓인 물이 있어야 해요. 버너·주전자를 이미 챙긴다면 이 둘이 가장 가볍고 간단해요.</li>
+      <li><b>3. 원두를 어떻게 갈지</b> 미리 갈아 가면 편하지만 향이 빨리 날아가요. 현장에서 갈고 싶다면 휴대용 커피그라인더(수동 핸드밀이나 무선 전동)를 챙기세요. 종류별 차이는 <a href="/coffee-grinder/">커피 그라인더 추천</a>에 정리했어요.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>휴대용 커피머신은 물을 데워주나요?</dt>
+      <dd>수동 모델은 데우지 못해요. 끓인 물을 부어야 해요. 배터리가 있는 충전식 모델 중에는 찬물을 데워주는 제품이 있지만, 찬물을 데우면 한 번 충전으로 뽑는 잔수가 크게 줄어요.</dd></div>
+      <div><dt>휴대용 에스프레소머신으로 카페 같은 에스프레소가 나오나요?</dt>
+      <dd>압력은 제품마다 달라요. 나노프레소는 최대 18바, 미니프레소 GR은 최대 8바라고 안내해요. 원두 8g 안팎으로 한 잔씩 뽑는 구조라, 두 잔 이상이면 그만큼 반복해야 해요.</dd></div>
+      <div><dt>미니 커피머신은 원룸에서도 쓸 만해요?</dt>
+      <dd>네. 에센자 미니처럼 폭이 좁은 캡슐 머신이나 0.6L 소형 커피메이커는 선반 한 칸에 들어가는 크기예요. 하루 1~2잔이면 캡슐, 큰 컵 여러 잔이면 소형 드립 머신이 편해요.</dd></div>
+      <div><dt>휴대용 커피그라인더는 꼭 필요해요?</dt>
+      <dd>꼭은 아니에요. 갈아진 원두를 밀폐해 가져가도 돼요. 다만 갓 간 원두가 향이 더 좋아서, 캠핑에서 여러 번 내린다면 작은 핸드밀이 있으면 좋아요.</dd></div>
+      <div><dt>해외여행에 가져갈 때 주의할 점은요?</dt>
+      <dd>콘센트를 쓰는 머신은 가는 나라의 전압과 플러그 모양을 먼저 확인하세요. 충전식 모델은 배터리가 들어 있어서, 비행기에 실을 때는 항공사의 배터리 규정을 확인해야 해요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/portable-coffee-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 24일 확인)
+    <ul>
+      <li>와카코 나노프레소: 336g, 62×71×156mm, 물통 80ml, 원두 8g(별매 바스켓 16g), 최대 18바, 손 펌프식, 끓인 물을 부어 사용: <a href="https://www.wacaco.com/products/nanopresso" rel="noopener" target="_blank">Wacaco 공식</a>.</li>
+      <li>와카코 미니프레소 GR: 360g, 60×70×175mm, 물통 70ml, 원두 8g, 최대 8바, 전기 불필요: <a href="https://wacaco.com/products/minipresso-gr" rel="noopener" target="_blank">Wacaco 공식</a>.</li>
+      <li>아웃인 나노: 670g, 물 최대 80ml, 20바, 2,500mAh, 찬물 → 약 92℃ 약 200초, 상온 물 최대 5잔(제조사 자체 시험), 분쇄 원두·네스프레소 오리지널 캡슐 겸용: <a href="https://outin.com/es/products/nano-portable-espresso-machine-outin-teal" rel="noopener" target="_blank">OutIn 공식</a>.</li>
+      <li>네스프레소 에센자 미니: 8.4×33.0×20.4cm, 물통 0.6L, 예열 30초: <a href="https://www.nespresso.com/uk/en/order/machines/original/essenza-mini-d30-lime-green" rel="noopener" target="_blank">Nespresso UK 공식</a>. 테팔 미니 CM1108 0.6L·최대 6잔: <a href="/coffee-maker/">커피메이커 추천</a> 기준과 같음.</li>
+      <li>상품 가격: 쿠팡 판매가(에센자 미니·버츄오 팝 2026년 12월 12일, 그 밖의 상품 2026년 12월 3일). 휴대용 에스프레소머신은 쿠팡 링크 준비 중.</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Zarak Khan / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.pick{margin:0 0 12px;font-size:var(--s4);color:var(--espresso);line-height:1.35}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto}
+.tt{min-width:560px}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+.tips{list-style:none;padding:0;margin:0}
+.tips li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--body)}
+.tips li:first-child{border-top:1px solid var(--hair)}
+.tips li b{display:block;color:var(--ink);font-size:var(--s3);margin-bottom:2px}
+@media (max-width:480px){.pick{font-size:20px}}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const IMG='https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/';
+// 상품: [이름, 설명, 가격, 링크코드, 썸네일 경로] — 링크코드가 없으면 "준비 중" 카드
+const P={
+ nano:['와카코 나노프레소','수동 · 최대 18바 · 336g · 끓인 물 필요',0,'',''],
+ mini:['와카코 미니프레소 GR','수동 · 최대 8바 · 360g · 끓인 물 필요',0,'',''],
+ outin:['아웃인 나노','충전식 · 찬물 가열 · 670g · 캡슐 겸용',0,'',''],
+ essenza:['네스프레소 에센자 미니 C30','오리지널 캡슐 · 물통 0.6L · 예열 30초',134660,'jpz5PLSj7c','vendor_inventory/9265/390e6388c22d43ac728d379454362d8047ec168627f03025c3846f82ab67.png'],
+ pop:['네스프레소 버츄오 팝 GCV2','버츄오 캡슐 · 큰 컵까지 · 공식몰 정가 199,000원',81000,'jpz59cgk0W','retail/images/2023/12/12/17/7/a6b480d1-540f-42d6-80cd-0793d2706c75.jpg'],
+ tefal:['테팔 미니 커피메이커 CM1108','드립 · 유리 주전자 0.6L · 최대 6잔',34800,'i6lSfDQ7c4','vendor_inventory/c936/3233ee2c33d4b32557922b53dffbe811f42323de43a32cabbad76637c60a.jpg'],
+ v60:['하리오 V60 입문용 핸드드립 세트','드리퍼·서버·필터 세트 · 전기 불필요',27300,'iFapFDA5zU','vendor_inventory/e77f/d6787c89ff8b1bdb2e000b81b48f4a22d0e21b4523fe963d97617d84121f.jpg'],
+ kc7:['칼딘 핸드밀 KC-7','휴대용 커피그라인더 · 수동 · 세라믹 버',36000,'iJlp9ABn3s','vendor_inventory/5b43/e023b0a647e45672b6e5f5bf14bde5f1ba7cf2a49af0bfcbff3a3fbc54d1.jpg'],
+ pcg1:['프로살림 무선 전동 그라인더 PCG1','휴대용 커피그라인더 · 무선 충전식',29800,'iJlb3VnCDI','vendor_inventory/2be7/b3009c67e3c8f2d90d2cf6db7dda2edfec11412abc9d1b4667b8e335c57b.jpg'],
+};
+const TIP={
+ camp:' 캠핑장 전기 사이트는 쓸 수 있는 전력에 제한이 있는 곳이 많아요. 전기 머신을 가져가기 전에 꼭 확인하세요.',
+ trip:' 콘센트를 쓰는 머신은 가는 곳의 전압·플러그를, 배터리 제품은 항공사 규정을 확인하세요.',
+ room:' 좁은 집이라면 폭이 좁은 모델을 고르면 선반 한 칸에 들어가요.',
+ desk:' 사무실 책상이라면 소리가 작고 물통을 자주 채우지 않아도 되는지 보세요.'
+};
+let w='camp',p='hot',c='esp';
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+function seg(attr,set){const bs=document.querySelectorAll('['+attr+']');bs.forEach(x=>x.onclick=()=>{set(x.getAttribute(attr));bs.forEach(y=>y.setAttribute('aria-pressed',String(y===x)));draw();});}
+seg('data-w',x=>w=x);seg('data-p',x=>p=x);seg('data-c',x=>c=x);
+function card(q){
+  if(!q[3]) return `<div class="add-item soon"><span class="nm">${q[0]}<small>${q[1]}</small></span><span class="pr">링크 준비 중</span></div>`;
+  return `<a class="add-item has-img" href="https://link.coupang.com/a/${q[3]}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${IMG+q[4]}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">${q[0]}<small>${q[1]}</small></span><span class="pr">${won(q[2])}원</span></a>`;
+}
+function pick(){
+  if(p==='plug'){
+    if(c==='esp') return ['미니 캡슐 커피머신','콘센트가 있으면 손으로 누를 필요가 없어요. 에센자 미니는 폭이 좁고 예열 30초라 작은 공간에 잘 맞아요.',['essenza','pop']];
+    return ['소형 커피메이커(드립)','큰 컵으로 여러 잔이면 드립 머신이 편해요. 테팔 미니는 0.6L에 최대 6잔이에요. 캡슐로 큰 컵을 원하면 버츄오도 있어요.',['tefal','pop']];
+  }
+  if(p==='hot'){
+    if(c==='esp') return ['수동 휴대용 에스프레소머신','끓인 물만 있으면 전기 없이 뽑아요. 원두 8g 안팎으로 한 잔씩 내리는 구조예요. 갈아 둔 원두를 가져가거나 핸드밀을 같이 챙기세요.',['nano','mini','kc7']];
+    return ['핸드드립 세트 + 휴대용 그라인더','끓인 물만 있으면 가장 가볍고, 한 번에 여러 잔도 내려요. 원두를 현장에서 갈면 향이 더 살아요.',['v60','kc7','pcg1']];
+  }
+  return ['충전식 휴대용 에스프레소머신','물을 끓일 방법이 없다면 배터리로 물을 데우는 모델이 답이에요. 다만 찬물을 데우면 한 번 충전에 몇 잔 못 뽑아요(아웃인 나노는 상온 물 최대 5잔).'+(c==='big'?' 큰 컵 아메리카노는 뽑은 샷에 물을 더해 만들어요.':''),['outin','pcg1']];
+}
+function draw(){
+  const r=pick();
+  $('oT').textContent=r[0];
+  $('oM').innerHTML=r[1]+TIP[w];
+  $('oItems').innerHTML=r[2].map(k=>card(P[k])).join('');
+  const soon=r[2].some(k=>!P[k][3]);
+  $('oNote').textContent='가격은 쿠팡 판매가예요(에센자 미니·버츄오 팝 12월 12일, 그 밖의 상품 12월 3일). 수시로 바뀌고 품절일 수 있어요.'+(soon?' "링크 준비 중" 상품은 곧 연결할게요.':'');
+}
+draw();
+</script>
