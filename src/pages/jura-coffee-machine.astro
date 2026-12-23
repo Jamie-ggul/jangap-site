@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-jura-coffee-machine.jpg" title="유라 커피머신 vs 드롱기·밀리타: 전자동 브랜드 비교와 고르는 법" description="유라 커피머신은 왜 비쌀까요? 유라·드롱기·밀리타 전자동 커피머신 브랜드를 가격, 추출부 관리, 우유 기능, 크기로 비교하고 예산·라떼 취향에 맞는 모델과 머신값 포함 1잔 값을 계산해요." path="/jura-coffee-machine/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 결과는 판매 상품과 관계없이 같은 기준으로 나옵니다.">
+  <PageHero slot="hero" eyebrow="브랜드 비교" title="유라 커피머신 vs 드롱기·밀리타" img="/img/band-machine.webp" imgM="/img/band-machine-m.webp" />
+
+  <p class="lead">유라 커피머신은 스위스 전자동 브랜드로, 입문 모델도 국내 정가가 200만 원 가까이 해요. 같은 전자동이라도 드롱기 입문 모델은 50만 원대이고, 밀리타 퓨리스타는 폭 20cm로 슬림해요. 예산, 라떼 빈도, 놓을 자리만 고르면 맞는 브랜드와 모델, 머신값을 나눈 1잔 값을 보여드려요.</p>
+
+  <section aria-label="조건 고르기">
+    <p class="sentence sm">예산은
+      <span class="seg" role="group" aria-label="예산"><button type="button" data-b="low" aria-pressed="true"><span class="nw">50만 원대</span></button><button type="button" data-b="mid" aria-pressed="false"><span class="nw">200만 원</span> 안쪽</button><button type="button" data-b="high" aria-pressed="false">상관없어요</button></span>
+    </p>
+    <p class="sentence sm">라떼는
+      <span class="seg" role="group" aria-label="라떼 빈도"><button type="button" data-l="0" aria-pressed="false">거의 안 마셔요</button><button type="button" data-l="1" aria-pressed="true">가끔</button><button type="button" data-l="2" aria-pressed="false">자주</button></span>
+    </p>
+    <p class="sentence sm">놓을 자리는
+      <span class="seg" role="group" aria-label="놓을 자리"><button type="button" data-s="ok" aria-pressed="true">여유 있어요</button><button type="button" data-s="slim" aria-pressed="false">좁아요 <span class="nw">(폭 20cm대)</span></button></span>
+    </p>
+  </section>
+
+  <section class="result" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h">맞는 전자동 커피머신 브랜드</h2>
+    <div class="pick-box">
+      <span class="ln" id="oLine">-</span>
+      <b id="oModel">-</b>
+      <span id="oWhy"></span>
+    </div>
+    <h3 class="sub-h">머신값 포함 <span class="nw">1잔 값</span></h3>
+    <p class="sentence sm">하루 <span class="nw"><input class="fill" id="cups" type="number" min="0.5" step="0.5" value="2" inputmode="decimal" aria-label="하루 잔수">잔,</span> <span class="nw"><input class="fill" id="yrs" type="number" min="1" max="15" step="1" value="5" inputmode="numeric" aria-label="사용 연수">년</span> 쓴다면</p>
+    <div id="opts"></div>
+    <div class="insight">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+      <span id="tip"></span>
+    </div>
+    <p class="note">1잔 값 = 머신값 ÷ 전체 잔수 + 원두값(1kg 29,990원, 1잔 15g이면 약 450원). 세척제·필터·수리비는 빠져 있어요. 밀리타는 국내 판매가를 확인하지 못해 계산에서 뺐어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="brand-h">
+    <h2 id="brand-h">커피머신 브랜드 비교: 유라·드롱기·밀리타</h2>
+    <p class="sec-p">셋 다 원두를 넣으면 갈아서 내려주는 전자동이에요. 크게 갈리는 건 가격, 추출부 관리 방식, 크기예요.</p>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>브랜드</th><th>입문 모델 가격</th><th>추출부 관리</th><th>눈여겨볼 점</th></tr></thead>
+        <tbody>
+          <tr><td>유라<small class="lnm">스위스</small></td><td class="n">ENA4 정상가<br>1,980,000원</td><td>빼지 않고 세척 프로그램 + 세척 정제</td><td>작은 크기, 정수 필터 자동 인식, 가격대가 높아요</td></tr>
+          <tr><td>드롱기<small class="lnm">이탈리아</small></td><td class="n">마그니피카 S<br>509,000원</td><td>추출부를 빼서 물로 헹궈요</td><td>분쇄 13단계, 수동 우유 거품 장치</td></tr>
+          <tr><td>밀리타<small class="lnm">독일</small></td><td class="n">국내 가격<br>확인 필요</td><td>제조사 설명서 확인</td><td>퓨리스타 폭 20cm, 블랙 커피 전용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">가격은 유라 ENA4가 유라 공식 온라인몰(알라카르테) 정상가(2026년 3월 공지), 드롱기가 쿠팡 판매가(2026년 12월 12일)예요. 행사에 따라 많이 달라져요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="jura-h">
+    <h2 id="jura-h">유라커피머신 특징: 왜 비싸고, 뭐가 편할까</h2>
+    <ul class="tips">
+      <li><b>추출부를 꺼내 씻지 않아요</b> 유라는 내장 세척 프로그램이 80℃로 추출부부터 커피 출구까지 커피 기름을 씻어낸다고 안내해요. 손으로 빼서 씻는 대신, 머신이 알려줄 때 세척 정제를 넣고 프로그램을 돌려요. ENA8 G2는 약 160~180잔 추출마다 세척 알림이 떠요.</li>
+      <li><b>정수 필터로 석회 관리</b> 클라리스(CLARIS) 필터 카트리지를 끼우면 머신이 자동으로 인식해요. 필터를 쓰면 석회 제거 부담이 줄어요.</li>
+      <li><b>작은 크기</b> ENA 계열은 폭 약 27cm로 주방 상판에 올리기 좋아요.</li>
+      <li><b>대신 비싸요</b> 입문 ENA4도 정상가 198만 원, 라떼까지 되는 ENA8 G2는 정가 335만 원이에요. 세척 정제·필터 같은 소모품도 전용 제품을 써요.</li>
+    </ul>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th>유라 모델</th><th>물통 · 원두통</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>E4<small class="lnm">블랙 커피</small></td><td class="n">1.9L · 280g</td><td>1회 원두 5~16g, 15바, 우유 기능 없음</td></tr>
+          <tr><td>ENA4<small class="lnm">블랙 커피 · 소형</small></td><td class="n">1.1L · 125g</td><td>폭 27.1cm, 1회 원두 6~10g, 커피 농도 3단계</td></tr>
+          <tr><td>ENA8 G2<small class="lnm">라떼까지</small></td><td>제조사 표기 확인</td><td>메뉴 15가지, 우유 거품, 폭 약 27cm, 컬러 터치 화면</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ENA8 G2는 유라 공식 온라인몰 정가 3,350,000원, 할인가 2,780,500원이에요(2026년 12월 21일). E4는 국내 판매가를 확인하지 못했어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="dl-h">
+    <h2 id="dl-h">드롱기 커피머신: 50만 원대 입문 전자동</h2>
+    <p>드롱기 마그니피카 S(ECAM22.110)는 물통 1.8L, 원두통 250g, 15바에 분쇄 굵기를 13단계로 바꿀 수 있어요. 추출부를 빼서 물로 헹구는 방식이라 세척 정제 없이도 관리할 수 있어요. 우유는 수동 거품 장치로 직접 내요. 유라 ENA4 정상가의 약 4분의 1 가격이에요.</p>
+    <p class="note">필립스까지 같이 보려면 <a href="/auto-coffee-machine/">전자동 커피머신 비교</a>를, 필립스 시리즈 차이는 <a href="/philips-coffee-machine/">필립스 커피머신 비교</a>를 참고하세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="ml-h">
+    <h2 id="ml-h">밀리타 커피머신: 폭 20cm 퓨리스타</h2>
+    <p>밀리타 카페오 퓨리스타(F230)는 폭 20cm로 좁은 자리에 놓기 좋은 전자동이에요. 물통 1.2L, 15바이고, 두 잔을 한 번에 내릴 수 있어요. 우유 거품 기능은 없어서 에스프레소·아메리카노 같은 블랙 커피용이에요. 국내에서는 판매처마다 가격과 A/S 조건이 달라서, 살 때 공식 수입 제품인지 꼭 확인하세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="shop-h">
+    <h2 id="shop-h">브랜드별 전자동 커피머신 보기</h2>
+    <p class="sec-p">위 결과에서 고른 브랜드가 맨 위로 올라와요.</p>
+    <div id="shop">
+      <div class="sgrp" data-g="dl">
+        <h3>드롱기</h3>
+        <a class="add-item has-img" href="https://link.coupang.com/a/iWvHRECO5Y" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/prod/18d8f3dd-d106-48ee-aab0-12014b40382d_fixing_v2.png" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">드롱기 마그니피카 S ECAM22.110<small>수동 우유 거품 · 분쇄 13단계 · 물통 1.8L</small></span><span class="pr">509,000원</span></a>
+      </div>
+      <div class="sgrp" data-g="jura">
+        <h3>유라</h3>
+        <div class="add-item soon"><span class="nm">유라 ENA4<small>블랙 커피 · 폭 27.1cm · 물통 1.1L</small></span><span class="pr">준비 중</span></div>
+        <div class="add-item soon"><span class="nm">유라 ENA8 G2<small>메뉴 15가지 · 우유 거품 · 컬러 터치 화면</small></span><span class="pr">준비 중</span></div>
+      </div>
+      <div class="sgrp" data-g="ml">
+        <h3>밀리타</h3>
+        <div class="add-item soon"><span class="nm">밀리타 카페오 퓨리스타 F230<small>폭 20cm · 블랙 커피 · 물통 1.2L</small></span><span class="pr">준비 중</span></div>
+      </div>
+    </div>
+    <div class="addon" id="addMilk" hidden>
+      <h3>우유 기능이 없는 모델이라면, 우유 거품기</h3>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iFkAg5ghhs" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86483452266729-b7c4e9be-3408-4cfa-a2b9-ea60cb909cbd.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">네스프레소 에어로치노 4<small>자동 · 데우기와 거품을 버튼 하나로</small></span><span class="pr">109,000원</span></a>
+    </div>
+    <p class="note">쿠팡 가격은 2026년 12월 12일 판매가예요. 수시로 바뀌고 품절일 수 있어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>커피머신 브랜드, 어디가 제일 좋아요?</dt>
+      <dd>정답은 없고 예산이 먼저예요. 50만 원대면 드롱기·필립스, 200만 원 이상을 쓸 수 있고 관리를 머신에 맡기고 싶다면 유라, 자리가 좁고 블랙 커피만 마시면 밀리타 퓨리스타가 후보예요. 위에서 조건을 고르면 바로 골라드려요.</dd></div>
+      <div><dt>유라 커피머신은 왜 이렇게 비싸요?</dt>
+      <dd>스위스 브랜드로, 추출부를 꺼내지 않고 세척 프로그램으로 관리하는 구조와 작은 크기를 내세워요. 입문 ENA4도 정상가 198만 원이라 드롱기 마그니피카 S(509,000원)의 약 4배예요. 하루 2잔을 5년 마시면 머신값만 1잔에 약 540원(ENA4)과 140원(드롱기)으로 차이가 나요.</dd></div>
+      <div><dt>유라 커피머신 세척은 얼마나 자주 해요?</dt>
+      <dd>머신이 알림을 띄우면 해요. ENA8 G2는 약 160~180잔 추출 또는 80번 헹굼 뒤에 세척 알림이 떠요. 세척 정제를 넣고 프로그램을 돌리면 돼요. 매일 할 일은 찌꺼기통과 물받이 비우기예요.</dd></div>
+      <div><dt>밀리타 커피머신으로 라떼도 되나요?</dt>
+      <dd>퓨리스타는 우유 거품 기능이 없어요. 라떼를 마시려면 우유 거품기를 따로 쓰거나 우유 기능이 있는 다른 모델을 골라야 해요. 메뉴별 우유 비율은 <a href="/coffee-types/">커피 종류 한눈에</a>에 정리해뒀어요.</dd></div>
+      <div><dt>전자동이 부담되면 다른 방법은요?</dt>
+      <dd>캡슐 머신은 10만 원대부터라 머신값이 싸지만 1잔 값이 원두보다 비싸요. 캡슐·전자동·반자동 3년 비용은 <a href="/home-coffee-machine/">가정용 커피머신 고르기</a>에서 비교할 수 있어요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/jura-coffee-machine/" />
+
+  <div class="src">
+    기준 (2026년 12월 21일 확인)
+    <ul>
+      <li>유라 ENA8 G2 정가 3,350,000원·할인가 2,780,500원·메뉴 15가지·세척 알림(약 160~180회 추출 또는 80회 헹굼)·공식 수입원 (주)HLI: <a href="https://www.alacartemall.com/brand-goods/1535" rel="noopener" target="_blank">알라카르테몰 유라 ENA8 G2</a>(12월 21일). 폭 27cm·컬러 터치 화면: <a href="https://www.marieclairekorea.com/?p=377808" rel="noopener" target="_blank">마리끌레르 코리아 ENA8 G2 출시 기사</a>(2024년 7월).</li>
+      <li>유라 ENA4 정상가 1,980,000원: <a href="https://blog.alacartemall.com/jura-ena4-e4-22-percent-discount-brand-week/" rel="noopener" target="_blank">알라카르테 블로그 유라 브랜드위크</a>(2026년 3월). ENA4 물통 1.1L·원두통 125g·15바·폭 27.1cm·1회 6~10g·클라리스 필터 자동 인식: <a href="https://jp.jura.com/en/homeproducts/machines/ena4-full-nordic-white-jpb-15525" rel="noopener" target="_blank">JURA 일본 공식 ENA4</a>.</li>
+      <li>유라 E4 물통 1.9L·원두통 280g·15바·1회 5~16g: <a href="https://cz.jura.com/en/home-products/automatic-coffee-machines/E4-Piano-Black-EA-15435" rel="noopener" target="_blank">JURA 공식 E4</a>. 세척 프로그램이 추출부를 빼지 않고 80℃로 세척: <a href="https://us.jura.com/en/pages/old/jura-sets-standards/perfect-maintenance-at-the-touch-of-a-button" rel="noopener" target="_blank">JURA 미국 공식 관리 안내</a>.</li>
+      <li>드롱기 마그니피카 S ECAM22.110 물통 1.8L·원두통 250g·15바·분쇄 13단계·분리형 추출부: <a href="/auto-coffee-machine/">전자동 커피머신 비교</a>와 같은 기준(드롱기 공식 제품 페이지·제조사 사양서). 가격 509,000원은 쿠팡 판매가(12월 12일).</li>
+      <li>밀리타 퓨리스타 F230 폭 20cm·물통 1.2L·15바·우유 거품 기능 없음·2잔 동시 추출: <a href="https://www.currys.co.uk/products/melitta-purista-f230101-bean-to-cup-coffee-machine-silver-10201218.html" rel="noopener" target="_blank">Currys 제품 사양</a>, <a href="https://www.coolblue.nl/en/product/896118/melitta-purista-f230-14-matte-black.html" rel="noopener" target="_blank">Coolblue 제품 사양</a>. 국내 판매가는 확인하지 못했어요.</li>
+      <li>원두 1kg 29,990원·1잔 15g(약 450원): 잔값 다른 계산기와 같은 기준(쿠팡 곰곰 콜롬비아 블렌드 1kg). 1년 = 365일.</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Zarak Khan / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.sentence.sm{font-size:var(--s3);margin:16px 0 4px}
+.sentence.sm .seg{margin-left:8px;vertical-align:middle}
+.pick-box{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--crema);border:1px solid var(--espresso);border-radius:10px}
+.pick-box .ln{font-size:var(--s1);font-weight:700;color:var(--espresso)}
+.pick-box b{font-size:var(--s4);letter-spacing:-.5px}
+.pick-box span:last-child{color:var(--body)}
+.sub-h{margin:24px 0 0;font-size:var(--s3)}
+.sec-p{color:var(--body);margin:0 0 16px}
+.tscroll{overflow-x:auto}
+.tt th,.tt td{text-align:left;vertical-align:top}
+.tt td:first-child{white-space:nowrap;font-weight:700}
+.tt td .lnm{display:block;font-weight:400;font-size:var(--s1);color:var(--muted)}
+.tt td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tips{list-style:none;padding:0;margin:0 0 20px}
+.tips li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--body)}
+.tips li:first-child{border-top:1px solid var(--hair)}
+.tips li b{display:block;color:var(--ink);font-size:var(--s3);margin-bottom:2px}
+.sgrp h3{margin:20px 0 4px;font-size:var(--s3)}
+.add-item.soon{cursor:default;border-style:dashed}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 머신값: 드롱기 쿠팡(12/12), 유라 ENA4 공식몰 정상가(2026년 3월), ENA8 G2 공식몰 할인가(12/21)
+const DL=509000, ENA4=1980000, ENA8=2780500, AERO=109000, BEAN=29990/1000*15;
+let b='low', l=1, s='ok';
+function seg(attr,set){const bs=document.querySelectorAll('['+attr+']');bs.forEach(x=>x.onclick=()=>{set(x.getAttribute(attr));bs.forEach(y=>y.setAttribute('aria-pressed',String(y===x)));draw();});}
+seg('data-b',x=>b=x);seg('data-l',x=>l=+x);seg('data-s',x=>s=x);
+$('cups').addEventListener('input',draw);$('yrs').addEventListener('input',draw);
+function pick(){
+  // [브랜드, 모델, 이유, 쇼핑 그룹, 우유 거품기 필요]
+  if(s==='slim'&&l<2&&b!=='high') return ['밀리타','밀리타 카페오 퓨리스타','폭 20cm라 좁은 자리에 들어가요. 우유 기능이 없어서 라떼는 우유 거품기를 따로 써야 해요. 국내 가격은 판매처마다 달라요.','ml',l===1];
+  if(b==='low') return ['드롱기','드롱기 마그니피카 S',(l===2?'라떼를 자주 마시면 수동 거품 장치로 직접 거품을 내야 해요. 버튼 하나로 하려면 필립스 라떼고(50만 원대)도 같이 보세요.':'50만 원대에서 분쇄 13단계, 물통 1.8L로 기본기가 좋아요. 추출부를 빼서 헹구는 방식이에요.')+(s==='slim'?' 자리가 좁다면 크기를 꼭 재보세요.':''),'dl',false];
+  if(b==='mid') return ['유라','유라 ENA4',l===0?'블랙 커피만 마신다면 유라 입문 모델로 충분해요. 폭 27.1cm로 작고, 세척은 프로그램에 맡겨요.':'유라 입문 모델은 우유 기능이 없어요. 200만 원 안쪽이면 ENA4에 우유 거품기를 더하는 방법이 있어요.','jura',l>0];
+  if(l===0) return ['유라','유라 ENA4','블랙 커피만 마시면 비싼 우유 모델이 필요 없어요. 남는 예산은 원두에 쓰세요.','jura',false];
+  return ['유라','유라 ENA8 G2','메뉴 15가지에 우유 거품까지 버튼 하나로 돼요. 폭 약 27cm로 작고, 세척 알림이 뜨면 프로그램을 돌리면 돼요.','jura',false];
+}
+function draw(){
+  const p=pick();
+  $('oLine').textContent=p[0];$('oModel').textContent=p[1];$('oWhy').textContent=p[2];
+  $('addMilk').hidden=!p[4];
+  const box=$('shop'), gs=[...box.querySelectorAll('.sgrp')];
+  gs.sort((a,c)=>(c.dataset.g===p[3])-(a.dataset.g===p[3])).forEach(g=>box.appendChild(g));
+  const cups=Math.max(0,parseFloat($('cups').value)||0), yrs=Math.max(0,parseFloat($('yrs').value)||0), n=cups*365*yrs;
+  if(!n){$('opts').innerHTML='';$('tip').textContent='하루 잔수와 쓸 기간을 넣어주세요.';return;}
+  const opts=[
+    {name:'드롱기 마그니피카 S',sub:'머신 '+won(DL),m:DL},
+    {name:'유라 ENA4',sub:'머신 '+won(ENA4)+' · <span class="nw">우유 기능 없음</span>',m:ENA4},
+    {name:'유라 ENA8 G2',sub:'머신 '+won(ENA8)+' · <span class="nw">우유 거품</span>',m:ENA8},
+  ];
+  opts.forEach(o=>{o.mc=o.m/n;o.t=o.mc+BEAN;});
+  const max=Math.max(...opts.map(o=>o.t));
+  $('opts').innerHTML=opts.map((o,i)=>`
+    <div class="opt${i===0?' pick':''}">
+      <div class="name">${o.name}${i===0?'<span class="badge">최저</span>':''}<small>${o.sub}</small></div>
+      <div class="won">${won(o.t)}<span class="per">머신 ${won(o.mc)} + 원두 ${won(BEAN)}</span></div>
+      <div class="bar"><i style="width:${(o.t/max*100).toFixed(1)}%"></i></div>
+    </div>`).join('');
+  const gap=opts[1].mc-opts[0].mc;
+  let t=`${yrs}년 동안 <b>${Math.round(n).toLocaleString('ko-KR')}잔</b>을 마시면, 유라 ENA4는 드롱기보다 1잔에 <b>${won(gap)}</b> 더 들어요.`;
+  t+=`<br>원두값은 브랜드와 상관없이 1잔 약 ${won(BEAN)}이에요. 머신값 차이는 오래, 많이 마실수록 줄어들어요.`;
+  if(p[4]) t+=`<br>우유 거품기(에어로치노 4, ${won(AERO)})를 더하면 그만큼 더 들어요.`;
+  $('tip').innerHTML=t;
+}
+draw();
+</script>
