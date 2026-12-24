@@ -98,7 +98,7 @@ import RelatedTools from '../components/RelatedTools.astro';
       <li>와카코 미니프레소 GR: 360g, 60×70×175mm, 물통 70ml, 원두 8g, 최대 8바, 전기 불필요: <a href="https://wacaco.com/products/minipresso-gr" rel="noopener" target="_blank">Wacaco 공식</a>.</li>
       <li>아웃인 나노: 670g, 물 최대 80ml, 20바, 2,500mAh, 찬물 → 약 92℃ 약 200초, 상온 물 최대 5잔(제조사 자체 시험), 분쇄 원두·네스프레소 오리지널 캡슐 겸용: <a href="https://outin.com/es/products/nano-portable-espresso-machine-outin-teal" rel="noopener" target="_blank">OutIn 공식</a>.</li>
       <li>네스프레소 에센자 미니: 8.4×33.0×20.4cm, 물통 0.6L, 예열 30초: <a href="https://www.nespresso.com/uk/en/order/machines/original/essenza-mini-d30-lime-green" rel="noopener" target="_blank">Nespresso UK 공식</a>. 테팔 미니 CM1108 0.6L·최대 6잔: <a href="/coffee-maker/">커피메이커 추천</a> 기준과 같음.</li>
-      <li>상품 가격: 쿠팡 판매가(에센자 미니·버츄오 팝 2026년 12월 12일, 그 밖의 상품 2026년 12월 3일). 휴대용 에스프레소머신은 쿠팡 링크 준비 중.</li>
+      <li>상품 가격: 쿠팡 판매가(휴대용 에스프레소머신 3종 2026년 12월 24일, 에센자 미니·버츄오 팝 2026년 12월 12일, 그 밖의 상품 2026년 12월 3일).</li>
     </ul>
   </div>
 
@@ -129,9 +129,9 @@ const $=id=>document.getElementById(id);
 const IMG='https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/';
 // 상품: [이름, 설명, 가격, 링크코드, 썸네일 경로] — 링크코드가 없으면 "준비 중" 카드
 const P={
- nano:['와카코 나노프레소','수동 · 최대 18바 · 336g · 끓인 물 필요',0,'',''],
- mini:['와카코 미니프레소 GR','수동 · 최대 8바 · 360g · 끓인 물 필요',0,'',''],
- outin:['아웃인 나노','충전식 · 찬물 가열 · 670g · 캡슐 겸용',0,'',''],
+ nano:['와카코 나노프레소','수동 · 최대 18바 · 336g · 끓인 물 필요',85800,'jJlBQLInJs','vendor_inventory/032b/9ccda1b7a892e2e4c25655e300fba6501382680b6afe4c8b389d7db5acdf.jpg'],
+ mini:['와카코 미니프레소 GR','수동 · 최대 8바 · 360g · 끓인 물 필요',86690,'jJlGQbryCq','vendor_inventory/6590/427ba510308794a216451bc1a2d1f74d82f544f843f097bf1bc8693b9a85.jpg'],
+ outin:['아웃인(아우틴) 나노','충전식 · 찬물 가열 · 670g · 캡슐 겸용',161000,'jJlH8OWuAK','retail/images/2026/07/14/17/5/5340c475-200d-460e-b8a3-615817596bab.jpg'],
  essenza:['네스프레소 에센자 미니 C30','오리지널 캡슐 · 물통 0.6L · 예열 30초',134660,'jpz5PLSj7c','vendor_inventory/9265/390e6388c22d43ac728d379454362d8047ec168627f03025c3846f82ab67.png'],
  pop:['네스프레소 버츄오 팝 GCV2','버츄오 캡슐 · 큰 컵까지 · 공식몰 정가 199,000원',81000,'jpz59cgk0W','retail/images/2023/12/12/17/7/a6b480d1-540f-42d6-80cd-0793d2706c75.jpg'],
  tefal:['테팔 미니 커피메이커 CM1108','드립 · 유리 주전자 0.6L · 최대 6잔',34800,'i6lSfDQ7c4','vendor_inventory/c936/3233ee2c33d4b32557922b53dffbe811f42323de43a32cabbad76637c60a.jpg'],
@@ -170,7 +170,7 @@ function draw(){
   $('oM').innerHTML=r[1]+TIP[w];
   $('oItems').innerHTML=r[2].map(k=>card(P[k])).join('');
   const soon=r[2].some(k=>!P[k][3]);
-  $('oNote').textContent='가격은 쿠팡 판매가예요(에센자 미니·버츄오 팝 12월 12일, 그 밖의 상품 12월 3일). 수시로 바뀌고 품절일 수 있어요.'+(soon?' "링크 준비 중" 상품은 곧 연결할게요.':'');
+  $('oNote').textContent='가격은 쿠팡 판매가예요(휴대용 에스프레소머신 12월 24일, 에센자 미니·버츄오 팝 12월 12일, 그 밖의 상품 12월 3일). 수시로 바뀌고 품절일 수 있어요.'+(soon?' "링크 준비 중" 상품은 곧 연결할게요.':'');
 }
 draw();
 </script>
