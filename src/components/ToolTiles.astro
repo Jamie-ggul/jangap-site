@@ -1,0 +1,27 @@
+---
+import { TOOLS } from '../data/tools.js';
+interface Props { list: string[] }
+const { list } = Astro.props;
+---
+<div class="tiles">
+  {list.map(h => { const t = TOOLS[h]; return (
+    <a class="tile" href={h}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={t.svg}></svg>
+      <b>{t.title}</b><span>{t.desc}</span><i>{t.verb}</i>
+    </a>
+  ); })}
+</div>
+<style>
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tile{display:flex;flex-direction:column;gap:10px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-height:176px}
+  .tile:hover{border-color:var(--espresso)}
+  .tile svg{width:32px;height:32px;fill:none;stroke:var(--espresso);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+  .tile b{font-size:17px}
+  .tile span{color:var(--body);line-height:1.6}
+  .tile i{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--espresso)}
+  @media (max-width:720px){
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tile{padding:18px;min-height:148px}
+    .tile span{font-size:13px;line-height:1.5}
+  }
+</style>

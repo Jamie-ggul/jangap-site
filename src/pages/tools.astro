@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolTiles from '../components/ToolTiles.astro';
+import { TOOLS, CATS } from '../data/tools.js';
+const total = Object.keys(TOOLS).length;
+---
+<Base title="커피 계산기 전체 목록: 원두·커피머신·캡슐·사무실 커피" description={`원두 1kg 몇 잔, 커피머신 3년 총비용, 네스프레소 캡슐 1잔 값, 사무실 커피 월 비용까지. 잔값의 커피 계산기 ${total}개를 주제별로 모았어요.`} path="/tools/" wide>
+  <section class="tools-top">
+    <div class="in">
+      <p class="eyebrow">전체 도구 {total}개</p>
+      <h1>무엇을 계산할까요?</h1>
+      <p class="sub">문장 속 빈칸만 채우면 금액과 1잔 단가가 바로 나와요. 주제를 고르면 바로 내려가요.</p>
+      <nav class="chips" aria-label="주제 바로가기">
+        {CATS.map(c => <a href={`#${c.id}`}>{c.name} <small>{c.tools.length}</small></a>)}
+      </nav>
+    </div>
+  </section>
+  {CATS.map((c, i) => (
+    <section id={c.id} class={i % 2 ? 'cat alt' : 'cat'} aria-labelledby={`${c.id}-h`}>
+      <div class="in">
+        <h2 id={`${c.id}-h`}>{c.name}</h2>
+        <p class="sub">{c.desc}</p>
+        <ToolTiles list={c.tools} />
+      </div>
+    </section>
+  ))}
+  <section class="cat">
+    <div class="in">
+      <a class="ask-box" href="/about/#contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span><b>필요한 계산기가 있나요?</b><span>알려주시면 다음 도구로 만들어요</span></span><i>제안하기</i>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .in{max-width:1120px;margin:0 auto;padding:56px 24px}
+  .tools-top .in{padding-bottom:24px}
+  .eyebrow{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--espresso)}
+  h1{margin:0 0 8px;font-size:34px;letter-spacing:-.03em}
+  h2{font-size:26px;letter-spacing:-.03em;margin:0 0 6px}
+  .sub{margin:0 0 24px;color:var(--body)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+  .chips a:hover{border-color:var(--espresso)}
+  .chips small{font-weight:400;color:var(--muted)}
+  .cat{scroll-margin-top:72px}
+  .cat .in{padding-top:40px;padding-bottom:40px}
+  .alt{background:var(--band)}
+  .ask-box{display:flex;align-items:center;gap:16px;padding:22px 24px;border:1px dashed var(--bar);border-radius:12px;color:var(--ink);text-decoration:none}
+  .ask-box:hover{border-color:var(--espresso)}
+  .ask-box svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--body);stroke-width:1.6;stroke-linecap:round}
+  .ask-box>span{display:flex;flex-direction:column;gap:4px;flex:1}
+  .ask-box span span{color:var(--body);font-size:14px}
+  .ask-box i{font-style:normal;font-size:13px;font-weight:700;color:var(--espresso);flex:none}
+  @media (max-width:720px){
+    .in{padding:40px 20px}
+    h1{font-size:28px}
+    h2{font-size:22px}
+    .cat .in{padding-top:32px;padding-bottom:32px}
+  }
+</style>

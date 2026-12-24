@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ToolTiles from '../components/ToolTiles.astro';
+import { TOOLS, FEATURED } from '../data/tools.js';
 ---
 <Base disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 계산 결과는 판매 상품과 관계없이 같은 기준으로 나옵니다." title="잔값 | 원두 1kg·커피머신·캡슐 1잔 비용 비교" description="원두 1kg은 몇 잔, 며칠 갈까요? 커피 원두 추천, 가정용 커피머신 추천, 네스프레소 캡슐 비교, 사무실 커피머신 렌탈 비용까지 커피 한 잔 값을 숫자로 비교해요." path="/" home wide disclose="이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
   
@@ -48,81 +50,13 @@ import Base from '../layouts/Base.astro';
 
   <section id="tools" class="tools-sec" aria-labelledby="tools-h">
     <div class="in">
-      <h2 id="tools-h">무엇을 계산할까요?</h2>
+      <h2 id="tools-h">많이 찾는 계산기</h2>
       <p class="sub">문장 속 빈칸만 채우면 금액과 1잔 단가가 바로 나와요.</p>
-      <div class="tiles">
-        <a class="tile" href="/coffee-beans-1kg/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M9 5.5c3 3 3 9 6 13"/></svg>
-          <b>원두 1kg 몇 잔?</b><span>며칠 가는지, 250g·500g·1kg 중 뭐가 맞는지</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/coffee-bean-ranking/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/></svg>
-          <b>커피 원두 추천 랭킹</b><span>인기 원두를 1잔 값으로 줄 세우기</span><i>비교하기</i>
-        </a>
-        <a class="tile" href="/coffee-bean-types/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg>
-          <b>원두 종류별 맛 차이</b><span>취향으로 고르는 산지·로스팅</span><i>골라보기</i>
-        </a>
-        <a class="tile" href="/coffee-grinder/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10l-1.5 10h-7z"/><path d="M8 10V7h8v3M12 7V4h6"/><circle cx="18" cy="4" r="1.2"/></svg>
-          <b>커피 그라인더 고르기</b><span>추출 방식별 분쇄도, 전동 vs 수동</span><i>골라보기</i>
-        </a>
-        <a class="tile" href="/office-coffee-cost/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg>
-          <b>사무실 커피 비용</b><span>인원수로 원두·캡슐·카페 월 비용 비교</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/coffee-vending-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 6h8v5H8zM15 14h1M15 16.5h1M8 17h4"/></svg>
-          <b>커피자판기 렌탈 비용</b><span>렌탈·무상임대·직접 구매 월 비용 비교</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/mix-coffee-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 6h3v4H8zM13 6h3v4h-3zM10 14h4v3a2 2 0 0 1-4 0z"/></svg>
-          <b>믹스커피 자판기 비교</b><span>동구전자 모델 차이, 스틱 대비 1잔 값</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/home-coffee-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v5H5zM7 8v9M17 8v13H5v-4"/><path d="M9.5 13h4v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/></svg>
-          <b>가정용 커피머신 고르기</b><span>캡슐·전자동·반자동 3년 총비용 비교</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/auto-coffee-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M10 14h4v3a2 2 0 0 1-4 0z"/><circle cx="12" cy="10" r=".8"/></svg>
-          <b>전자동 커피머신 비교</b><span>필립스·드롱기 우유 방식, 관리법, 1잔 값</span><i>비교하기</i>
-        </a>
-        <a class="tile" href="/philips-coffee-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h3M13 7h3M10 14h4v3a2 2 0 0 1-4 0z"/></svg>
-          <b>필립스 커피머신 비교</b><span>2200·3300·5500 라떼고 모델 차이</span><i>비교하기</i>
-        </a>
-        <a class="tile" href="/espresso-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M6 6v4a4 4 0 0 0 8 0V6M16 8h3M9 16h2v2H9zM7 21h6"/></svg>
-          <b>에스프레소 머신 입문</b><span>반자동 입문 세트 비용, 추출 레시피</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/coffee-maker/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4H6zM8 7l2 4h4l2-4M7 13h10v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>
-          <b>커피메이커 고르기</b><span>잔수로 물·원두 양과 맞는 용량 계산</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/nespresso-capsule/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 8l2 11h8l2-11M9 8V5h6v3"/></svg>
-          <b>네스프레소 캡슐 고르기</b><span>정품 vs 호환 한 달 비용, 취향별 캡슐</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/nespresso-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M10 14h4v3a2 2 0 0 1-4 0z"/></svg>
-          <b>네스프레소 머신 비교</b><span>오리지널 vs 버츄오, 3년 총비용</span><i>비교하기</i>
-        </a>
-        <a class="tile" href="/illy-coffee-machine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6H7zM9 9l1 3h4l1-3M8 15h8v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/></svg>
-          <b>일리 커피머신 비교</b><span>전용 캡슐 vs 호환 캡슐 1잔 값</span><i>비교하기</i>
-        </a>
-        <a class="tile" href="/coffee-caffeine/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
-          <b>카페인 함량표</b><span>프랜차이즈 메뉴별 카페인, 하루 권고량 대비</span><i>계산하기</i>
-        </a>
-        <a class="tile" href="/coffee-types/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>
-          <b>커피 종류 한눈에</b><span>라떼·카푸치노·플랫화이트 우유 비율 비교</span><i>골라보기</i>
-        </a>
-        <a class="tile ask-tile" href="/about/#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          <span class="ask-txt"><b>필요한 계산기가 있나요?</b><span>알려주시면 다음 도구로 만들어요</span></span><i>제안하기</i>
-        </a>
+      <ToolTiles list={FEATURED} />
+      <div class="all-row">
+        <a class="all-btn" href="/tools/">전체 도구 {Object.keys(TOOLS).length}개 보기
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="ask-link" href="/about/#contact">필요한 계산기가 있나요? 제안하기</a>
       </div>
     </div>
   </section>
@@ -200,17 +134,10 @@ import Base from '../layouts/Base.astro';
   .in h2{font-size:30px;letter-spacing:-.03em;margin:0 0 8px}
   .sub{margin:0 0 28px;color:var(--body)}
   .tools-sec{background:var(--band);margin-top:48px}
-  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .tile{display:flex;flex-direction:column;gap:10px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-height:176px}
-  a.tile:hover{border-color:var(--espresso)}
-  .tile svg{width:32px;height:32px;fill:none;stroke:var(--espresso);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
-  .tile b{font-size:17px}
-  .tile span{color:var(--body);line-height:1.6}
-  .tile i{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--espresso)}
-  .tile.soon i{font-weight:400;color:var(--body)}
-  .ask-tile{background:transparent;border-style:dashed;border-color:var(--bar)}
-  .ask-txt{display:flex;flex-direction:column;gap:4px;flex:1}
-  .ask-tile svg{stroke:var(--body)}
+  .all-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+  .all-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--roast);color:#fff;text-decoration:none;font-weight:700}
+  .all-btn:hover{background:var(--espresso)}
+  .ask-link{font-size:14px;color:var(--body)}
 
   .data-sec .in{max-width:760px;margin:0 auto}
   .row{display:block;padding:16px 0;border-top:1px solid var(--hair);color:inherit;text-decoration:none}
@@ -247,9 +174,8 @@ import Base from '../layouts/Base.astro';
     .in{padding:48px 20px}
     .in h2{font-size:24px}
     .tools-sec{margin-top:40px}
-    .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .tile{padding:18px;min-height:148px}
-    .tile span{font-size:13px;line-height:1.5}
+    .all-btn{width:100%;justify-content:center}
+    .all-row{flex-direction:column;align-items:stretch;text-align:center}
     .why{grid-template-columns:1fr;gap:24px}
   }
 </style>
