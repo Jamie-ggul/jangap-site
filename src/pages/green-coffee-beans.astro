@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+---
+<Base ogImage="/img/og-green-coffee-beans.jpg" title="커피 생두와 갓 볶은 원두: 로스팅 날짜로 고르는 법" description="커피 생두는 볶기 전 초록색 콩이에요. 생두를 볶으면 무게가 얼마나 줄어드는지, 갓 볶은 원두·당일 로스팅 원두는 며칠 뒤에 마셔야 맛있는지 로스팅 날짜로 계산해보세요." path="/green-coffee-beans/" disclose="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+  <PageHero slot="hero" eyebrow="원두 가이드" title="커피 생두와 갓 볶은 원두: 로스팅 날짜로 고르는 법" img="/img/band-beans.webp" imgM="/img/band-beans-m.webp" />
+
+  <p class="lead">커피 생두는 볶기 전의 초록색 커피콩이에요. 생두를 볶으면 우리가 아는 갈색 원두가 되고, 그때부터 맛이 변하기 시작해요. 그래서 원두는 유통기한보다 로스팅 날짜를 봐야 해요. 볶은 지 며칠 됐는지 넣으면 지금 마시기 좋은지 알려드려요.</p>
+
+  <section aria-label="로스팅 날짜 입력">
+    <p class="sentence">
+      원두를 볶은 지 <span class="nw"><input class="fill" id="days" type="number" min="0" max="120" value="3" inputmode="numeric" aria-label="로스팅 후 지난 날(일)">일</span> 됐고,
+      <span class="seg" role="group" aria-label="추출 방식"><button type="button" data-m="drip" aria-pressed="true">핸드드립</button><button type="button" data-m="esp" aria-pressed="false">에스프레소</button></span>
+      로 내려요.
+    </p>
+  </section>
+
+  <section class="result" aria-labelledby="st-h" aria-live="polite">
+    <h2 id="st-h">지금 이 원두는</h2>
+    <p class="big" id="stMain"></p>
+    <p class="st-sub" id="stSub"></p>
+    <ol class="stages" id="stages" aria-label="로스팅 후 단계">
+      <li data-s="0"><b>쉬는 중</b><span id="s0"></span></li>
+      <li data-s="1"><b>맛 좋은 때</b><span id="s1"></span></li>
+      <li data-s="2"><b>괜찮아요</b><span>~30일</span></li>
+      <li data-s="3"><b>향이 약해짐</b><span>30일 이후</span></li>
+    </ol>
+    <div class="addon">
+      <h3>로스팅 날짜 확인하고 사기 좋은 쿠팡 원두</h3>
+      <p class="addon-lead">1kg 기준 1잔(15g) 값이에요. 로스팅 날짜는 상품 페이지에서 확인하세요.</p>
+      <a class="add-item has-img" href="https://link.coupang.com/a/iE0R9r9DnE" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2265736532434773-a2c72bf4-10be-486e-8f23-c60d5f2306b5.png" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="nm">곰곰 콜롬비아 블렌드 <small>콜롬비아 블렌드 · 1kg 29,990원</small></span><span class="pr">1잔 450원</span></a>
+      <a class="add-item" href="https://link.coupang.com/a/iFkKuuAZnE" target="_blank" rel="sponsored nofollow noopener"><span class="nm">딥스커피 브라질 몬테까르멜로 <small>브라질 싱글오리진 · 1kg 27,540원</small></span><span class="pr">1잔 413원</span></a>
+      <a class="add-item" href="https://link.coupang.com/a/jpz9Q4K3vU" target="_blank" rel="sponsored nofollow noopener"><span class="nm">티타임 에티오피아 프리미엄 블렌드 <small>에티오피아 블렌드 · 1kg 22,040원</small></span><span class="pr">1잔 331원</span></a>
+    </div>
+    <p class="note">가격은 쿠팡 판매가예요(곰곰·티타임 2026년 12월 12일, 딥스커피 12월 3일). 단계 기준은 아래 "기준"에 적은 로스터 가이드예요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="gb-h">
+    <h2 id="gb-h">커피 생두란? 원두와 뭐가 달라요</h2>
+    <div class="tscroll">
+      <table class="tt">
+        <thead><tr><th></th><th>생두</th><th>로스팅 원두</th></tr></thead>
+        <tbody>
+          <tr><td>모습</td><td>초록빛이 도는 단단한 콩</td><td>갈색, 볶을수록 진해져요</td></tr>
+          <tr><td>수분</td><td>약 8~12.5%</td><td>볶으면서 거의 빠져요</td></tr>
+          <tr><td>맛있는 기간</td><td>잘 보관하면 수확 후 6~12개월</td><td>로스팅 후 몇 주</td></tr>
+          <tr><td>바로 마시기</td><td>안 돼요, 볶아야 해요</td><td>갈아서 내리면 돼요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">원두 봉지에 적힌 "에티오피아 예가체프 G2" 같은 이름은 생두의 산지와 등급이에요. 산지별 맛은 <a href="/coffee-bean-types/">원두 종류 가이드</a>에 정리했어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="calc-h">
+    <h2 id="calc-h">생두를 볶으면 원두는 몇 g이 될까</h2>
+    <p>생두는 볶는 동안 수분과 일부 성분이 빠져서 가벼워져요. 오래, 진하게 볶을수록 더 많이 줄어요. 홈로스팅을 한다면 생두를 얼마나 사야 할지 먼저 계산해보세요.</p>
+    <p class="sentence s2">
+      생두 <span class="nw"><input class="fill w4" id="green" type="number" min="100" max="10000" step="100" value="1000" inputmode="numeric" aria-label="생두 무게(g)">g</span>을
+      <span class="seg" role="group" aria-label="로스팅 정도"><button type="button" data-r="light" aria-pressed="false">라이트</button><button type="button" data-r="medium" aria-pressed="true">미디엄</button><button type="button" data-r="dark" aria-pressed="false">다크</button></span>
+      로 볶으면
+    </p>
+    <div class="yield" aria-live="polite">
+      <div><span>원두</span><b id="yR"></b></div>
+      <div><span>15g씩</span><b id="yC"></b></div>
+      <div><span>줄어든 무게</span><b id="yL"></b></div>
+    </div>
+    <p class="note" id="yBack"></p>
+    <p class="note">줄어드는 비율은 라이트 약 12%, 미디엄 약 15%, 다크 약 20%로 계산했어요. 생두 수분과 로스터에 따라 달라져요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="fresh-h">
+    <h2 id="fresh-h">갓 볶은 원두 고르는 법</h2>
+    <ul class="tips">
+      <li><b>유통기한 말고 로스팅 날짜를 봐요.</b> 로스팅 원두는 유통기한이 길게 적혀 있지만, 향은 로스팅 날짜부터 줄어요. 로스팅 날짜가 적힌 상품을 고르세요.</li>
+      <li><b>다 마실 수 있는 양만 사요.</b> 로스팅 후 2주 안팎이 가장 맛있고, 30일이 지나면 향이 확실히 약해져요. 하루 잔수로 며칠 가는지는 <a href="/coffee-beans-1kg/">원두 1kg 몇 잔 계산기</a>에서 볼 수 있어요.</li>
+      <li><b>원두 봉지의 작은 구멍은 밸브예요.</b> 갓 볶은 원두에서 나오는 가스는 내보내고 공기는 막아줘요. 밸브가 있는 봉투가 신선하게 오래 가요.</li>
+      <li><b>홀빈으로 사서 마시기 직전에 갈아요.</b> 갈아두면 향이 훨씬 빨리 빠져요. 그라인더가 없다면 <a href="/coffee-grinder/">커피 그라인더 고르기</a>를 참고하세요.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="today-h">
+    <h2 id="today-h">당일 로스팅 원두, 바로 마셔도 될까</h2>
+    <p>마셔도 괜찮지만 제맛은 아니에요. 막 볶은 원두는 안에 이산화탄소가 많아서, 물을 부으면 거품이 심하게 올라오고 추출이 고르지 않아요. 로스터들은 보통 이렇게 쉬게 두라고 해요.</p>
+    <div class="timeline">
+      <div><b>핸드드립</b><span>볶은 뒤 4~7일부터</span><p>가스가 어느 정도 빠지면 향이 또렷해져요.</p></div>
+      <div><b>에스프레소</b><span>볶은 뒤 7~11일 전후</span><p>압력으로 내리는 만큼 더 오래 쉬게 둬요.</p></div>
+      <div class="peak"><b>공통</b><span>로스팅 후 2주 안팎</span><p>가장 맛있는 때예요. 30일이 지나면 향이 약해져요.</p></div>
+    </div>
+    <p class="note">당일 로스팅 원두를 받았다면 밀봉한 채로 서늘하고 어두운 곳에 며칠 두세요. 개봉 후 보관법은 <a href="/coffee-beans-1kg/#keep-h">원두 보관법</a>에 있어요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="buy-h">
+    <h2 id="buy-h">생두·홈로스팅 준비물</h2>
+    <p>집에서 생두를 볶아보고 싶다면 이것부터 있으면 돼요. 상품은 확인 후 채울 예정이에요.</p>
+    <div class="add-item soon"><span class="nm">커피 생두 1kg <small>브라질·콜롬비아처럼 무난한 산지부터</small></span><span class="pr">준비 중</span></div>
+    <div class="add-item soon"><span class="nm">수망 로스터 <small>가스불에 흔들어 볶는 망, 입문용</small></span><span class="pr">준비 중</span></div>
+    <div class="add-item soon"><span class="nm">아로마 밸브 원두 보관 용기 <small>볶은 원두 가스 빼면서 밀폐</small></span><span class="pr">준비 중</span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <dl class="faq">
+      <div><dt>커피 생두는 어떻게 보관하나요?</dt>
+      <dd>서늘하고(약 20℃ 안팎) 습하지 않은 곳(습도 60~65% 정도)에서 빛을 피해 보관해요. 밀폐 봉투에 담아두면 좋아요. 잘 보관하면 6~12개월은 신선하게 쓸 수 있어요. 볶은 원두보다 훨씬 오래 가요.</dd></div>
+      <div><dt>로스팅 원두는 며칠 안에 마셔야 하나요?</dt>
+      <dd>로스팅 후 2주 안팎이 가장 맛있고, 30일이 넘으면 향이 확연히 약해져요. 질소 충전 포장처럼 개봉 전이면 더 오래 가지만, 개봉 후에는 3~4주 안에 마시는 게 좋아요.</dd></div>
+      <div><dt>갓 볶은 원두커피가 거품이 많이 나는 이유는요?</dt>
+      <dd>원두 속 이산화탄소 때문이에요. 핸드드립할 때 뜸 들이기에서 빵처럼 부풀면 신선하다는 신호예요. 너무 심하게 부글거리면 며칠 더 쉬게 두세요.</dd></div>
+      <div><dt>생두를 볶으면 1kg이 얼마나 남나요?</dt>
+      <dd>미디엄 로스팅이면 약 850g, 다크면 약 800g 정도예요. 원두 1kg이 필요하면 생두를 1.2kg 안팎으로 준비하세요. 위 계산기에서 바꿔볼 수 있어요.</dd></div>
+      <div><dt>당일 로스팅 원두가 더 비싼 값을 할까요?</dt>
+      <dd>신선한 건 맞지만 바로 마시면 오히려 맛이 덜해요. 받은 날로부터 며칠 쉬었다 마실 계획이라면 좋은 선택이에요. 1잔 값은 <a href="/coffee-bean-ranking/">커피 원두 추천 랭킹</a>에서 비교해보세요.</dd></div>
+    </dl>
+  </section>
+
+  <RelatedTools current="/green-coffee-beans/" />
+
+  <div class="src">
+    기준 (2026년 12월 28일 확인)
+    <ul>
+      <li>생두 수분 8~12.5%(ICO 권장), 생두 6~12개월, 보관 약 20℃(±5℃)·습도 60~65%: <a href="https://perfectdailygrind.com/2022/04/how-long-does-green-coffee-stay-fresh/">Perfect Daily Grind (2022)</a></li>
+      <li>로스팅 무게 감소 라이트 약 10~12%, 미디엄 약 15%, 다크 약 20%(2차 크랙 이후 최대 25%): <a href="https://royalcoffee.com/understanding-roast-yield-and-loss/">Royal Coffee (2022)</a></li>
+      <li>쉬는 기간 핸드드립 4~7일 이상·에스프레소 7~11일, 맛 좋은 때 4~14일, 질소 충전·밸브 봉투는 보존이 더 길어짐: <a href="https://clivecoffee.com/blogs/learn/is-your-coffee-too-fresh">Clive Coffee</a> · 필터 5~7일·에스프레소 7~10일: <a href="https://www.partnerscoffee.com/blogs/education/a-guide-to-resting-coffee">Partners Coffee</a></li>
+      <li>로스팅 후 2주 안이 가장 맛있고 30일이 지나면 품질이 떨어짐: <a href="https://www.stumptowncoffee.com/blog/coffee-class-get-fresh">Stumptown Coffee</a> · 개봉 후 3~4주: <a href="https://1zpresso.coffee/jp/how-long-do-coffee-beans-last/">1Zpresso</a> · 질소 충전 포장 개봉 전 최대 8주(로스터 자체 테스트): <a href="https://www.sevenmiles.com.au/editorial/coffee-freshness/">Seven Miles</a></li>
+      <li>단계 구분은 위 가이드를 묶은 잔값 기준이에요. 원두와 로스팅에 따라 달라요.</li>
+      <li>상품 가격: 쿠팡 판매가(곰곰·티타임 12월 12일, 딥스커피 12월 3일). 1잔 = 1kg 가격 ÷ 1000 × 15g.</li>
+    </ul>
+  </div>
+
+  <p slot="credit">상단 사진: Zarak Khan / <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
+</Base>
+
+<style is:global>
+.seg button{min-height:40px}
+.sentence .seg{margin:4px 0}
+.sentence.s2{font-size:var(--s4);margin-top:16px}
+.sentence input.fill.w4{width:3.4em}
+.tscroll{overflow-x:auto}
+table.tt td,table.tt th{text-align:left}
+.big{margin:0;font-size:var(--s4);font-weight:700;line-height:1.45;letter-spacing:-.03em}
+.big b{color:var(--espresso)}
+.st-sub{margin:8px 0 0;color:var(--body)}
+.stages{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stages li{padding:12px 10px;border-left:1px solid var(--line);background:#fff}
+.stages li:first-child{border-left:0}
+.stages li b{display:block;font-size:14px;color:var(--muted)}
+.stages li span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.stages li.on{background:var(--crema)}
+.stages li.on b{color:var(--espresso)}
+.stages li.on span{color:var(--body)}
+.yield{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.yield div{padding:14px 12px;background:var(--band);border-radius:8px}
+.yield span{display:block;font-size:var(--s1);color:var(--body)}
+.yield b{display:block;font-size:var(--s4);color:var(--espresso);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tips{list-style:none;padding:0;margin:0}
+.tips li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--body)}
+.tips li:first-child{border-top:1px solid var(--hair)}
+.tips li b{display:block;color:var(--ink);font-size:var(--s3);margin-bottom:2px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.timeline div{padding:14px 12px;border-left:1px solid var(--line)}
+.timeline div:first-child{border-left:0}
+.timeline div.peak{background:var(--crema)}
+.timeline b{display:block;font-size:var(--s3)}
+.timeline span{display:block;font-size:var(--s1);color:var(--muted)}
+.timeline p{margin:6px 0 0;font-size:14px;color:var(--body)}
+.add-item.soon{cursor:default;border-style:dashed;color:var(--body)}
+.add-item.soon:hover{border-color:var(--line)}
+.add-item.soon .pr{color:var(--muted);font-weight:400;font-size:14px}
+@media (max-width:520px){
+  .timeline{grid-template-columns:1fr}.timeline div{border-left:0;border-top:1px solid var(--line)}.timeline div:first-child{border-top:0}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages li:nth-child(3){border-left:0}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
+  .yield b{font-size:17px}.yield div{padding:12px 10px}
+}
+</style>
+
+<script is:inline>
+const $=id=>document.getElementById(id);
+// 쉬는 기간 끝(이날부터 맛 좋은 때), 맛 좋은 때 끝
+const W={drip:{rest:4,peak:14,name:'핸드드립'},esp:{rest:7,peak:14,name:'에스프레소'}};
+let m='drip',r='medium';
+const LOSS={light:.12,medium:.15,dark:.20};
+const NAME={light:'라이트',medium:'미디엄',dark:'다크'};
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{r=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc();});
+$('days').oninput=draw;$('green').oninput=calc;
+function draw(){
+  const w=W[m];let d=Math.floor(+$('days').value);if(!isFinite(d)||d<0)d=0;
+  $('s0').textContent='0~'+(w.rest-1)+'일';$('s1').textContent=w.rest+'~'+w.peak+'일';
+  let s,main,sub;
+  if(d<w.rest){s=0;const left=w.rest-d;main=`아직 <b>쉬는 중</b>이에요. <span class="nw">${left}일만</span> 더 기다려요.`;sub=`막 볶은 원두는 가스가 많아 ${w.name} 추출이 고르지 않아요. 밀봉한 채로 서늘한 곳에 두세요.`}
+  else if(d<=w.peak){s=1;main=`지금이 <b>가장 맛있는 때</b>예요.`;sub=`${w.name} 기준으로 향과 단맛이 가장 잘 나와요. 이 기간에 다 마실 만큼만 열어두세요.`}
+  else if(d<=30){s=2;main=`아직 <b>괜찮아요.</b> <span class="nw">${30-d}일</span> 안에 마셔요.`;sub='향은 조금씩 줄고 있어요. 남은 양이 많다면 1~2주 분량씩 나눠 냉동해도 돼요.'}
+  else{s=3;main=`<b>향이 약해진</b> 원두예요.`;sub='마셔도 괜찮지만 향이 확연히 약해요. 라떼나 콜드브루로 쓰면 덜 티 나요. 다음엔 다 마실 양만 사세요.'}
+  $('stMain').innerHTML=main;$('stSub').textContent=sub;
+  document.querySelectorAll('#stages li').forEach(li=>li.classList.toggle('on',+li.dataset.s===s));
+}
+function calc(){
+  let g=+$('green').value;if(!isFinite(g)||g<0)g=0;const l=LOSS[r];
+  const out=g*(1-l);
+  $('yR').textContent='약 '+fmt(out)+'g';$('yC').textContent='약 '+fmt(Math.floor(out/15))+'잔';$('yL').textContent='−'+fmt(g*l)+'g';
+  $('yBack').textContent=`원두 1kg이 필요하면 ${NAME[r]} 기준 생두 약 ${fmt(1000/(1-l))}g을 준비하세요.`;
+}
+draw();calc();
+</script>
