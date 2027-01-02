@@ -112,7 +112,7 @@ const MAX = 1.5;
     <ul>
       <li>추출 방식별 분쇄도 범위: <a href="https://www.kitchenaid.com/countertop-appliances/pinch-of-help/coffee-grind-size" rel="noopener" target="_blank">KitchenAid, Coffee Grind Size</a>, <a href="https://honestcoffeeguide.com/coffee-grind-size-chart/" rel="noopener" target="_blank">Honest Coffee Guide, Coffee Grind Size Chart</a>. 콜드브루 상한 1.4mm는 Honest Coffee Guide 기준이에요.</li>
       <li>칼날식·버 방식 차이: KitchenAid 같은 페이지 설명을 옮겼어요.</li>
-      <li>상품과 가격: 쿠팡 검색 결과 랭킹 상위 상품, 2027년 1월 2일 판매가(말코닉 X54·타임모어 C5 프로·C3 ESP는 2026년 12월).</li>
+      <li>상품과 가격: 쿠팡 검색 결과 랭킹 상위 상품, 2027년 1월 2일 판매가.</li>
     </ul>
   </div>
 
@@ -172,12 +172,12 @@ const P={
  pro:['프로살림 무선 전동 그라인더 PCG1','전동 · 무선 · 세라믹 버',29800,'iJlb3VnCDI','2be7/b3009c67e3c8f2d90d2cf6db7dda2edfec11412abc9d1b4667b8e335c57b.jpg'],
  zuco:['주코 코니컬 버 그라인더 ZG-XB001B','전동 · 코니컬 버',112100,'iJlclAEgkS','bfd8/58e6a738b3b33ab4490e9c980a2bed4a73ca506c771a75a86a248ddad803.jpg'],
  feima:['페이마 601N','전동 · 에스프레소용',259000,'iJldxYnTUq','30e4/ffe8ef1ea14795ce2d7482b2729db6b3a920a593c4016b620e391c274c30.png'],
- malk:['말코닉 X54','전동 · 에스프레소용',700000,'iJldPyNOuG','a832/adaaf29bff10ff5f21eaedc96d948ccd6bd0287c39a532700f0d15ddb4b0.jpeg'],
+ malk:['말코닉 X54','전동 · 에스프레소용',810000,'jYlLMfpUf6','3fe8/c44ebb72f92be1763ad96a85bb8c0ce4897b659cc5f9ccf6d26667774783.jpeg'],
  kc7:['칼딘 핸드밀 KC-7','수동 · 세라믹 버',36000,'iJlp9ABn3s','5b43/e023b0a647e45672b6e5f5bf14bde5f1ba7cf2a49af0bfcbff3a3fbc54d1.jpg'],
  c3s:['타임모어 C3S','수동 · 핸드드립용',48360,'iJlpRYskM0','be44/f41b0a13c2682fa4da25e62113c7f2c2015f05232539584d746c65e768d6.jpg'],
- c5:['타임모어 C5 프로','수동 · 핸드드립용',68690,'iJlpAg45VA','a008/d521c0848f4c3e96e1602da06583034d3988420eb2fe6a87cdc9926d1489.jpeg'],
+ c5:['타임모어 C5 프로','수동 · 핸드드립용',98170,'jYlLkjfzBQ','image_audit/stage/manual/0b31c79aaf9791a97d24f95f82eacf7e78cce13d7065412ae4cee3eee712_1797297514753.jpg'],
  c5esp:['타임모어 C5 ESP','수동 · 에스프레소 미세 조절',58100,'iJlpiBh2AK','7fa1/fd288c0c2f3512f27a924aac7bb7745f772924c64ca8d084dda6ccf6c2f3.jpeg'],
- c3esp:['타임모어 C3 ESP','수동 · 에스프레소 미세 조절',83800,'iJlo01pMmO','9233/4a7d7cc56aaa5dc00e547324bb1297ff376b68de771e803eb12bf7099b70.jpg'],
+ c3esp:['타임모어 C3 ESP','수동 · 에스프레소 미세 조절',54570,'jYlLya8zxQ','4d71/59d739fee515b876443abc2377155b14e126a8c951aec4833e276197323e.jpg'],
 };
 let m=2,h='hand',b='low';
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -217,7 +217,7 @@ function draw(){
   $('pickItems').innerHTML=r.i.map(k=>{const p=P[k];return p[3]
     ?`<a class="add-item${p[4]?' has-img':''}" href="https://link.coupang.com/a/${p[3]}" target="_blank" rel="sponsored nofollow noopener">${p[4]?`<img class="th" src="${IMG+p[4]}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:''}<span class="nm">${p[0]}<small>${p[1]}</small></span><span class="pr">${won(p[2])}</span></a>`
     :`<div class="add-item soon"><span class="nm">${p[0]}<small>${p[1]}</small></span><span class="pr">준비 중</span></div>`}).join('');
-  $('pickNote').textContent=r.note+' 가격은 2027년 1월 2일 쿠팡 판매가예요(말코닉 X54·타임모어 C5 프로·C3 ESP는 2026년 12월).';
+  $('pickNote').textContent=r.note+' 가격은 2027년 1월 2일 쿠팡 판매가예요.';
 }
 draw();
 </script>
