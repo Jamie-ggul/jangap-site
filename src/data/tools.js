@@ -4,6 +4,7 @@ export const TOOLS = {
   "/coffee-bean-ranking/": {"svg": "<path d=\"M4 20h16M7 20v-6M12 20V8M17 20v-9\"/>", "title": "커피 원두 추천 랭킹", "desc": "인기 원두를 1잔 값으로 줄 세우기", "verb": "비교하기"},
   "/coffee-bean-types/": {"svg": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17M3.5 12h17\"/>", "title": "원두 종류별 맛 차이", "desc": "취향으로 고르는 산지·로스팅", "verb": "골라보기"},
   "/green-coffee-beans/": {"svg": "<ellipse cx=\"12\" cy=\"13\" rx=\"5.5\" ry=\"7.5\" transform=\"rotate(30 12 13)\"/><path d=\"M10 8c2.5 2.5 2.5 7.5 4.5 10.5M16 3.5c1 1 1 2.5 0 3.5M19 2.5c1.3 1.5 1.3 3.5 0 5\"/>", "title": "생두·갓 볶은 원두", "desc": "로스팅 날짜로 맛 좋은 때, 생두 볶으면 몇 g", "verb": "확인하기"},
+  "/ground-coffee/": {"svg": "<path d=\"M6 9h12l-1.5 11a1.5 1.5 0 0 1-1.5 1.3H9a1.5 1.5 0 0 1-1.5-1.3z\"/><path d=\"M8 9V6.5A1.5 1.5 0 0 1 9.5 5h5A1.5 1.5 0 0 1 16 6.5V9\"/><path d=\"M10 13h.01M14 13h.01M12 15.5h.01M10 18h.01M14 18h.01\"/>", "title": "원두가루 고르기", "desc": "추출 도구별 분쇄도, 2주 안에 다 마실 봉지 크기", "verb": "계산하기"},
   "/coffee-grinder/": {"svg": "<path d=\"M7 10h10l-1.5 10h-7z\"/><path d=\"M8 10V7h8v3M12 7V4h6\"/><circle cx=\"18\" cy=\"4\" r=\"1.2\"/>", "title": "커피 그라인더 고르기", "desc": "추출 방식별 분쇄도, 전동 vs 수동", "verb": "골라보기"},
   "/office-coffee-cost/": {"svg": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><path d=\"M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3\"/>", "title": "사무실 커피 비용", "desc": "인원수로 원두·캡슐·카페 월 비용 비교", "verb": "계산하기"},
   "/coffee-vending-machine/": {"svg": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M8 6h8v5H8zM15 14h1M15 16.5h1M8 17h4\"/>", "title": "커피자판기 렌탈 비용", "desc": "렌탈·무상임대·직접 구매 월 비용 비교", "verb": "계산하기"},
@@ -23,7 +24,7 @@ export const TOOLS = {
 };
 
 export const CATS = [
-  { id: "beans", name: "원두 고르기", desc: "얼마나, 어떤 원두를 살지", tools: ["/coffee-beans-1kg/", "/coffee-bean-ranking/", "/coffee-bean-types/", "/green-coffee-beans/", "/coffee-grinder/"] },
+  { id: "beans", name: "원두 고르기", desc: "얼마나, 어떤 원두를 살지", tools: ["/coffee-beans-1kg/", "/coffee-bean-ranking/", "/coffee-bean-types/", "/green-coffee-beans/", "/ground-coffee/", "/coffee-grinder/"] },
   { id: "machine", name: "커피머신 고르기", desc: "종류별로 비교하고 3년 비용 보기", tools: ["/home-coffee-machine/", "/auto-coffee-machine/", "/espresso-machine/", "/coffee-maker/", "/portable-coffee-machine/"] },
   { id: "brand", name: "브랜드·캡슐 비교", desc: "모델 차이와 캡슐 1잔 값", tools: ["/philips-coffee-machine/", "/jura-coffee-machine/", "/nespresso-machine/", "/illy-coffee-machine/", "/nespresso-capsule/"] },
   { id: "office", name: "사무실·자판기", desc: "인원수와 잔수로 월 비용 비교", tools: ["/office-coffee-cost/", "/coffee-vending-machine/", "/mix-coffee-machine/"] },
